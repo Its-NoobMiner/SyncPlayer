@@ -85,7 +85,10 @@ def exercise_admin(port, password):
         return json.loads(body)['platforms']
 
     assert manifest() == {}
+    status, _, sign_in = request(ADMIN)
+    assert status == 200 and '<meta name="referrer" content="same-origin">' in sign_in
     login = {'email': 'owner@example.test', 'password': password}
+    assert request(ADMIN+'login', login, origin='null')[0] == 403
     assert request(ADMIN+'login', login, origin='https://elsewhere.example')[0] == 403
     assert request(ADMIN+'login', {**login, 'password': 'incorrect'})[0] == 401
     status, headers, _ = request(ADMIN+'login', login)

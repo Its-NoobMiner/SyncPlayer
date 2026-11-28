@@ -77,7 +77,10 @@ button.secondary{background:#202a3d;color:#e7ebf8;border-color:#455372}.actions{
 
 
 def page(title, body):
+    # A no-referrer policy serializes Origin as null for form navigations.
+    # Keep the origin on same-origin admin posts and omit referrers to external sites.
     return f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="referrer" content="same-origin">
     <title>{escape(title)} · SyncPlayer</title><style>{STYLE}</style><main>{body}</main></html>'''
 
 
