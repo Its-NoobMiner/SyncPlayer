@@ -1,45 +1,34 @@
-<p align="center">
-  <img src="media/icon.png" width="76" height="76" alt="SyncPlayer">
-</p>
+<p align="center"><img src="media/icon.png" width="80" alt="SyncPlayer app icon"></p>
 
-<h1 align="center">SyncPlayer · سینک پلیر</h1>
+<h1 align="center">SyncPlayer</h1>
 
-<p align="center">
-  <strong>Watch together, even when you're apart.</strong><br>
-  <span dir="rtl">با دوستات فیلم ببین، هر جا که هستید.</span>
-</p>
+<p align="center"><strong>Watch together, even when you’re apart.</strong></p>
 
 <p align="center">
-  <a href="https://web.sync.sculkmc.ir/">Open Web Player · باز کردن وب‌پلیر</a>
+  <a href="https://web.sync.sculkmc.ir/">Open web player</a> ·
+  <a href="https://github.com/Its-NoobMiner/SyncPlayer/releases/latest">Download apps</a> ·
+  <a href="README.fa.md">فارسی</a>
 </p>
 
-## فارسی
+## Get SyncPlayer
 
-<div dir="rtl">
+| Platform | Download |
+| --- | --- |
+| Windows x64 | [Installer](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.10.9/SyncPlayer-1.10.9-setup-x64.exe) · [Portable](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.10.9/SyncPlayer-1.10.9-portable-x64.exe) |
+| Android 8+ | [Universal APK](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.10.9/SyncPlayer-1.10.9-r11016-universal.apk) |
+| Web | [Open in your browser](https://web.sync.sculkmc.ir/) |
 
-با سینک پلیر یک اتاق می‌سازید و کدش را برای دوست‌هایتان می‌فرستید. وقتی میزبان فیلم را پخش می‌کند، مکث می‌کند یا جلو می‌زند، پخش برای بقیهٔ اعضا هم هماهنگ می‌شود. هر نفر می‌تواند فایل خودش را باز کند یا از لینک مستقیم استفاده کند.
+[Release notes in English and Persian](https://github.com/Its-NoobMiner/SyncPlayer/releases/tag/v1.10.9)
 
-- **ویندوز، اندروید و وب** · از دستگاه‌های مختلف وارد همان اتاق شوید.
-- **اتاق عمومی یا خصوصی** · با کد اتاق وارد شوید و از گفت‌وگوی متنی یا صوتی استفاده کنید.
-- **زیرنویس فارسی و انگلیسی** · ترک صدا و زیرنویس را سریع عوض کنید و رنگ، دورخط و سایهٔ زیرنویس را تنظیم کنید.
+## How it works
 
-برای شروع، وب‌پلیر را باز کنید، یک نام بنویسید و «ساخت اتاق» یا «ورود به اتاق» را بزنید.
+Create a room and share its code. Everyone can open a local copy of the movie or use a direct video link. When the host plays, pauses or seeks, playback stays in sync across devices.
 
-</div>
+- Meet in a private or public room and use text or voice chat while you watch.
+- Switch audio and subtitle tracks from the player menu.
+- Set subtitle color, outline and shadow. The app and web player support Persian and English.
 
-## English
+## Preview
 
-Create a room, share its code, and watch with friends from Windows, Android, or a browser. Playback stays in sync when the host plays, pauses, or seeks. Each participant can open a local copy or use a direct video link.
-
-- **Rooms** · Create a private or public room, then use text or voice chat while you watch.
-- **Tracks** · Switch audio and subtitle tracks from the player menu.
-- **Subtitles** · Adjust color, outline, and shadow. The interface is available in English and Persian.
-
-To get started, open the web player, enter a display name, and create a room or join with a code.
-
-## Preview · پیش‌نمایش
-
-<p align="center">
-  <img src="media/web-lobby.png" width="292" alt="SyncPlayer web lobby in Persian, with controls to join or create a watch room">
-</p>
+<p align="center"><img src="media/web-lobby.png" width="292" alt="Persian-language SyncPlayer lobby with options to join or create a room"></p>
 
