@@ -72,7 +72,7 @@ function translate(){
 function openDialog(id){closeMenu();if($('drawer').open&&id!=='drawer')$('drawer').close();if(!$(id).open)$(id).showModal();}
 function closeDialog(id){$(id).close();}
 for(const el of document.querySelectorAll('[data-close]'))el.addEventListener('click',()=>closeDialog(el.dataset.close));
-for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){if(d.id==='software-update')laterUpdate();else d.close();}}});
 let appsStatus='appsLoading';
 on('apps-open','click',async()=>{
   openDialog('apps-dialog');
@@ -426,6 +426,83 @@ function resync(){aligned=false;lastRevision=null;feedback(t('resyncing'));close
 on('subtitle-file','change',async e=>{const file=e.target.files[0];if(!file)return;try{const result=parseCaptions(await file.text());if(!result.length)throw new Error();disableSubtitleTracks();captions=result;closeDialog('drawer');notify(t('captionsLoaded'));}catch{notify(t('captionError'),'error');}e.target.value='';});
 let devices=[];
 async function openSettings(){openDialog('settings');try{devices=await voice.devices();renderDevices();}catch{}}
+const runningVersion=document.querySelector('meta[name=syncplayer-version]').content;
+const checkUpdates=button('',()=>checkForUpdate(true),'sync');
+checkUpdates.id='check-updates';
+checkUpdates.className='button secondary wide';
+checkUpdates.lastElementChild.dataset.i='updates_check';
+const updateCard=document.createElement('section');
+updateCard.className='setting-card';
+const updateHeading=document.createElement('h3');
+updateHeading.dataset.i='updates_title';
+const currentVersion=document.createElement('p');
+currentVersion.textContent=runningVersion;
+const updateStatus=document.createElement('p');
+updateStatus.className='muted';
+updateStatus.setAttribute('role','status');
+const automaticLabel=document.createElement('label');
+automaticLabel.className='setting';
+const automaticText=document.createElement('span');
+automaticText.dataset.i='updates_auto';
+const automaticUpdates=document.createElement('input');
+automaticUpdates.type='checkbox';
+automaticUpdates.checked=storage.get('updates:auto')!=='false';
+automaticUpdates.addEventListener('change',()=>storage.set('updates:auto',automaticUpdates.checked));
+automaticLabel.append(automaticText,automaticUpdates);
+updateCard.append(updateHeading,currentVersion,automaticLabel,checkUpdates,updateStatus);
+$('settings').append(updateCard);
+
+const releaseNumber=value=>{
+  const match=typeof value==='string'&&/^(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})(?:-web\.\d+)?$/.exec(value);
+  if(!match)throw Error('Invalid update version');
+  return Number(match[1])*100000000+Number(match[2])*10000+Number(match[3]);
+};
+let presentedUpdate=null;
+async function checkForUpdate(manual=false){
+  if(checkUpdates.disabled||presentedUpdate||runningVersion==='development')return;
+  checkUpdates.disabled=true;
+  if(manual)updateStatus.textContent=t('updates_checking');
+  try {
+    const response=await fetch('/api/updates/v1',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(!response.ok)throw Error('Update status unavailable');
+    const manifest=await response.json();
+    if(manifest.schema!==1)throw Error('Invalid update manifest');
+    const policy=manifest.platforms.web;
+    if(!policy||releaseNumber(policy.version)<=releaseNumber(runningVersion)){
+      if(manual)updateStatus.textContent=t('updates_current_ok');
+      return;
+    }
+    const required=Boolean(policy.minimum&&releaseNumber(runningVersion)<releaseNumber(policy.minimum));
+    if(!manual&&!required&&(!automaticUpdates.checked||Date.now()<Number(storage.get('updates:snooze:'+policy.version))))return;
+    // The web player can update only when a new build is already being served.
+    const latest=await fetch('/version.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(!latest.ok||releaseNumber((await latest.json()).version)<releaseNumber(policy.version))throw Error('Web update not deployed');
+    presentedUpdate={version:policy.version,required};
+    const title=required?'updates_required':policy.security?'updates_security':'updates_available';
+    text('software-update-title',t(title)+' · '+policy.version);
+    text('software-update-notes',policy['notes_'+language]||policy.notes_en||'');
+    show('software-update-later',!required);
+    updateStatus.textContent='';
+    openDialog('software-update');
+  }catch{
+    if(manual) updateStatus.textContent=t('updates_failed');
+  }finally{
+    checkUpdates.disabled=false;
+  }
+}
+function laterUpdate(){
+  if(!presentedUpdate||presentedUpdate.required)return;
+  storage.set('updates:snooze:'+presentedUpdate.version,Date.now()+86400000);
+  closeDialog('software-update');
+}
+on('software-update-later','click',laterUpdate);
+on('software-update-reload','click',()=>location.reload());
+on('software-update','cancel',event=>{event.preventDefault();laterUpdate();});
+on('software-update','close',()=>{
+  if(presentedUpdate?.required){openDialog('software-update');return;}
+  presentedUpdate=null;
+});
+setTimeout(()=>checkForUpdate(),1500);
 function renderDevices(){for(const [id,kind] of [['voice-input','audioinput'],['voice-output','audiooutput'],['movie-output','audiooutput']]){const select=$(id),previous=select.value;select.replaceChildren(new Option(t('defaultDevice'),''));devices.filter(d=>d.kind===kind).forEach((d,i)=>select.append(new Option(d.label||`${t(kind==='audioinput'?'microphone':'output')} ${i+1}`,d.deviceId)));select.value=previous;select.disabled=kind==='audiooutput'&&!(id==='movie-output'?video.setSinkId:HTMLMediaElement.prototype.setSinkId);}}
 on('settings-open','click',openSettings);on('movie-volume','input',e=>setVolume(e.target.value,true));
 on('caption-size','input',e=>{const value=Number(e.target.value);$('captions').style.fontSize=`${24*value/100}px`;storage.set('captionSize',value);text('caption-size-value',value+'%');});on('caption-background','change',e=>{document.documentElement.style.setProperty('--caption-bg',e.target.checked?'#0007':'transparent');storage.set('captionBg',e.target.checked?'1':'0');});

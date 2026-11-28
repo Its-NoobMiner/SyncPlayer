@@ -66,7 +66,7 @@ for platform,(artifact,version) in client_downloads.items():
     release_manifest[platform]=dict(file=artifact.name,version=version,sha256=digest)
 (downloads/'releases.json').write_text(json.dumps(release_manifest,indent=2)+'\n',encoding='utf-8')
 with zipfile.ZipFile(dist / "SyncPlayer-Ubuntu-Server.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-    paths = [root / "syncplayer" / name for name in ("__init__.py", "server.py", "protocol.py", "voice_rtc.py", "room_store.py", "room_lobby.py")]
+    paths = [root / "syncplayer" / name for name in ("__init__.py", "server.py", "protocol.py", "voice_rtc.py", "room_store.py", "room_lobby.py", "update_policy.py", "update_service.py")]
     voice_images=set()
     voice_lock=root/'deploy/voice/images.lock.json'
     if voice_lock.exists():

@@ -170,6 +170,7 @@ if (( voice_installed )); then
     done
 fi
 if [[ -n "$site" ]]; then
+    bash "$source_root/deploy/install-updates.sh"
     site_changed=1
     "$python" -B "$source_root/deploy/web-vhost.py" "$site"
     nginx -t

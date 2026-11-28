@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sync-player"
-version = "1.10.9"
+version = "1.11.0"
 description = "Private, local-file synchronized cinema"
 requires-python = ">=3.10"
 license = {text = "GPL-3.0-or-later"}

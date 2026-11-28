@@ -1,0 +1,21 @@
+[Unit]
+Description=SyncPlayer update policy and administration
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/syncplayer-updates
+StateDirectory=syncplayer-updates
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 -B -m syncplayer.update_service --state /var/lib/syncplayer-updates
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -6,7 +6,7 @@ android {
     compileSdk=35
     defaultConfig {
         applicationId="ir.sculkmc.syncplayer"
-        minSdk=26; targetSdk=35; versionCode=11016; versionName="1.10.9"
+        minSdk=26; targetSdk=35; versionCode=11100; versionName="1.11.0"
         ndk { abiFilters.addAll(listOf("arm64-v8a","armeabi-v7a","x86_64")) }
         testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"
     }
