@@ -1,0 +1,7 @@
+shiboken6==6.10.0
+PySide6_Essentials==6.10.0
+PySide6_Addons==6.10.0
+python-mpv==1.0.8
+websockets==15.0.1
+python-socks[asyncio]==2.7.2
+cryptography==46.0.3

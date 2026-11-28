@@ -1,0 +1,1901 @@
+{
+  "sync_clock_wait": {"en":"Synchronizing the room clock…","fa":"در حال همگام‌سازی ساعت اتاق…"},
+  "connection_interrupted": {"en":"Connection lost. Waiting to reconnect…","fa":"اتصال قطع شده. در انتظار اتصال دوباره…"},
+  "move_subtitle_touch": {"en":"Move subtitle","fa":"جابه‌جایی زیرنویس"},
+  "subtitle_drag_hint": {"en":"Drag the subtitle to move it.","fa":"برای جابه‌جایی، زیرنویس را بکش."},
+  "subtitle_drag_preview": {"en":"Subtitle preview","fa":"نمونهٔ زیرنویس"},
+  "open_movie_for_subtitle_drag": {"en":"Open a movie to move its subtitles.","fa":"برای جابه‌جایی زیرنویس، اول یک فیلم باز کن."},
+  "pause_before_subtitle_drag": {"en":"Pause the movie to move the subtitle.","fa":"برای جابه‌جایی زیرنویس، اول فیلم را مکث کن."},
+  "resume_saved_position": {"en":"Continue from your saved position?","fa":"فیلم را از جایی که دفعهٔ قبل دیدی ادامه می‌دهی؟"},
+  "restart_movie": {"en":"From the beginning","fa":"از اول"},
+  "open_file_4190c0": {
+    "en": "Open file",
+    "fa": "باز کردن فایل"
+  },
+  "open_file_ctrl_o_13c05e": {
+    "en": "Open file • Ctrl+O",
+    "fa": "باز کردن فایل • Ctrl+O"
+  },
+  "open_local_file_be23a4": {
+    "en": "Open local file",
+    "fa": "باز کردن فایل محلی",
+    "aliases": [
+      "Choose a local file"
+    ]
+  },
+  "open_direct_link_2f6e03": {
+    "en": "Open direct link",
+    "fa": "باز کردن لینک مستقیم"
+  },
+  "direct_link_872d4c": {
+    "en": "Direct link",
+    "fa": "لینک مستقیم"
+  },
+  "direct_video_link_a81096": {
+    "en": "Direct video link",
+    "fa": "لینک مستقیم فیلم"
+  },
+  "youtube_fb7acc": {
+    "en": "YouTube",
+    "fa": "YouTube"
+  },
+  "youtube_link_feb99f": {
+    "en": "YouTube link",
+    "fa": "لینک YouTube"
+  },
+  "watch_room_ce07f8": {
+    "en": "Watch with friends",
+    "fa": "با دوستات فیلم ببین"
+  },
+  "create_a_room_or_join_with_a_code_652306": {
+    "en": "Make a room or join a friend with a code.",
+    "fa": "اتاق بساز یا با کد دوستت وارد شو."
+  },
+  "display_name_2b7f6a": {
+    "en": "Display name",
+    "fa": "نام نمایشی"
+  },
+  "your_name_2c6b2e": {
+    "en": "What should we call you?",
+    "fa": "چی صدات کنیم؟"
+  },
+  "internet_server_b51361": {
+    "en": "Internet server",
+    "fa": "سرور اینترنتی"
+  },
+  "lan_virtual_network_c58715": {
+    "en": "LAN / virtual network",
+    "fa": "شبکهٔ محلی / مجازی"
+  },
+  "local_hosting_port_694bb4": {
+    "en": "Local hosting port",
+    "fa": "پورت میزبانی محلی"
+  },
+  "server_address_8be897": {
+    "en": "Server address",
+    "fa": "آدرس سرور"
+  },
+  "create_room_30abf9": {
+    "en": "Create room",
+    "fa": "ساخت اتاق"
+  },
+  "create_room_948824": {
+    "en": "Create room  ＋",
+    "fa": "ساخت اتاق  ＋"
+  },
+  "host_on_this_device_f16fbf": {
+    "en": "Host here  ＋",
+    "fa": "روی همین دستگاه اتاق بساز  ＋",
+    "aliases": [
+      "Host on this device  ＋"
+    ]
+  },
+  "or_join_a_friend_3d8259": {
+    "en": "or join your friend",
+    "fa": "یا برو توی اتاق دوستت",
+    "aliases": [
+      "or join a friend"
+    ]
+  },
+  "room_code_362c59": {
+    "en": "Room code",
+    "fa": "کد اتاق"
+  },
+  "join_fd30fe": {
+    "en": "Join",
+    "fa": "ورود"
+  },
+  "join_room_cb2421": {
+    "en": "Join room",
+    "fa": "ورود به اتاق"
+  },
+  "leave_fc6e4a": {
+    "en": "Leave",
+    "fa": "خروج"
+  },
+  "leave_room_3ab962": {
+    "en": "Leave room",
+    "fa": "خروج از اتاق"
+  },
+  "room_panel_2905a7": {
+    "en": "Room panel",
+    "fa": "پنل اتاق"
+  },
+  "members_and_chat_42171f": {
+    "en": "Members and chat",
+    "fa": "اعضا و چت"
+  },
+  "room_members_and_chat_fda570": {
+    "en": "Room members and chat",
+    "fa": "اعضا و چت اتاق"
+  },
+  "microphone_off_08aae3": {
+    "en": "Microphone: off",
+    "fa": "میکروفون: خاموش"
+  },
+  "microphone_on_64002f": {
+    "en": "Microphone: on",
+    "fa": "میکروفون: روشن"
+  },
+  "voice_disabled_bad89a": {
+    "en": "Voice: disabled",
+    "fa": "صحبت: بسته"
+  },
+  "noise_suppression_on_336f6e": {
+    "en": "Noise suppression: on",
+    "fa": "نویزگیری: روشن"
+  },
+  "noise_suppression_off_3c744f": {
+    "en": "Noise suppression: off",
+    "fa": "نویزگیری: خاموش"
+  },
+  "audio_settings_419a6c": {
+    "en": "Audio settings",
+    "fa": "تنظیمات صدا"
+  },
+  "microphone_headphones_and_volume_e48195": {
+    "en": "Microphone, headphones and volume",
+    "fa": "میکروفون، هدفون و سطح صدا"
+  },
+  "voice_microphone_separate_from_movie_de92ea": {
+    "en": "Voice microphone; separate from movie volume",
+    "fa": "میکروفون گفت‌وگو؛ مستقل از صدای فیلم"
+  },
+  "local_microphone_noise_suppression_a0a3e2": {
+    "en": "Local microphone noise suppression",
+    "fa": "نویزگیری محلی میکروفون"
+  },
+  "choose_a_media_file_or_youtube_link_eab7c0": {
+    "en": "Pick a movie to get started.",
+    "fa": "فیلمت رو انتخاب کن تا شروع کنیم."
+  },
+  "choose_a_local_file_or_video_link_fr_3101b0": {"en": "Hold here to open a video.", "fa": "اینجا نگه دار تا فیلم باز کنی."},
+  "room_911ea8": {
+    "en": "Room",
+    "fa": "اتاق"
+  },
+  "room_5fdb0c": {
+    "en": "Room ",
+    "fa": "اتاق "
+  },
+  "share_this_code_with_friends_95dba2": {
+    "en": "Send this code to your friends.",
+    "fa": "این کد رو برای دوستات بفرست.",
+    "aliases": [
+      "Share this code with friends"
+    ]
+  },
+  "share_your_lan_ip_with_friends_7697ff": {
+    "en": "Send your LAN IP to your friends.",
+    "fa": "IP شبکه‌ات رو برای دوستات بفرست.",
+    "aliases": [
+      "Share your LAN IP with friends"
+    ]
+  },
+  "connected_to_local_host_d54b05": {
+    "en": "You're connected to the local host.",
+    "fa": "به میزبان محلی وصل شدی.",
+    "aliases": [
+      "Connected to local host"
+    ]
+  },
+  "copy_ip_and_port_2933e1": {
+    "en": "Copy IP and port  ⧉",
+    "fa": "کپی IP و پورت  ⧉"
+  },
+  "members_0a7b17": {
+    "en": "Members: ",
+    "fa": "اعضا: "
+  },
+  "of_8_a26e4d": {
+    "en": " of 8",
+    "fa": " از ۸"
+  },
+  "chat_b65200": {
+    "en": "Chat: ",
+    "fa": "چت: "
+  },
+  "windows_d59802": {
+    "en": "Windows",
+    "fa": "ویندوز"
+  },
+  "android_6d612a": {
+    "en": "Android",
+    "fa": "اندروید"
+  },
+  "unknown_b764cd": {
+    "en": "Unknown",
+    "fa": "نامشخص"
+  },
+  "viewer_678bfa": {
+    "en": "Viewer",
+    "fa": "تماشاچی"
+  },
+  "playback_control_7d3244": {
+    "en": "Playback control",
+    "fa": "کنترل پخش"
+  },
+  "microphone_on_891fd4": {
+    "en": "Microphone on",
+    "fa": "میکروفون روشن"
+  },
+  "microphone_off_1bcbbc": {
+    "en": "Microphone off",
+    "fa": "میکروفون خاموش"
+  },
+  "voice_disabled_9cb22b": {
+    "en": "Voice disabled",
+    "fa": "صحبت بسته"
+  },
+  "different_movie_2d0f00": {
+    "en": "This looks like a different movie.",
+    "fa": "انگار این یه فیلم دیگه‌ست.",
+    "aliases": [
+      "Different movie"
+    ]
+  },
+  "ready_to_watch_3b6c8c": {
+    "en": "Ready to watch",
+    "fa": "آمادهٔ تماشا"
+  },
+  "not_ready_330010": {
+    "en": "Not ready yet",
+    "fa": "هنوز آماده نیست",
+    "aliases": [
+      "Not ready"
+    ]
+  },
+  "revoke_control_c04fa5": {
+    "en": "Take back controls",
+    "fa": "کنترل رو پس بگیر",
+    "aliases": [
+      "Revoke control"
+    ]
+  },
+  "grant_control_ab0dbd": {
+    "en": "Give controls",
+    "fa": "کنترل رو بده",
+    "aliases": [
+      "Grant control"
+    ]
+  },
+  "grant_control_play_05bc20": {
+    "en": "Give playback controls",
+    "fa": "کنترل پخش رو بده",
+    "aliases": [
+      "Grant control Play"
+    ]
+  },
+  "disable_voice_100f8f": {
+    "en": "Disable voice",
+    "fa": "بستن صحبت"
+  },
+  "allow_voice_be0e9a": {
+    "en": "Allow voice",
+    "fa": "اجازهٔ صحبت"
+  },
+  "start_a_conversation_258150": {
+    "en": "Say hi!",
+    "fa": "یه سلامی بکن!",
+    "aliases": [
+      "Start a conversation"
+    ]
+  },
+  "your_message_46cc92": {
+    "en": "Write a message…",
+    "fa": "یه چیزی بنویس…",
+    "aliases": [
+      "Your message"
+    ]
+  },
+  "server_update_required_4a5a2a": {
+    "en": "Time to update the server.",
+    "fa": "وقتشه سرور رو آپدیت کنی.",
+    "aliases": [
+      "Server update required"
+    ]
+  },
+  "send_message_93a26b": {
+    "en": "Send message",
+    "fa": "ارسال پیام"
+  },
+  "i_have_a_local_copy_e77fc5": {
+    "en": "I have a local copy",
+    "fa": "فایل محلی دارم"
+  },
+  "my_own_link_1582be": {
+    "en": "My own link",
+    "fa": "لینک شخصی"
+  },
+  "use_my_own_link_db6e10": {
+    "en": "Use my own link",
+    "fa": "لینک خودم رو استفاده کن"
+  },
+  "retry_link_146a68": {
+    "en": "Try the link again",
+    "fa": "لینک رو دوباره امتحان کن",
+    "aliases": [
+      "Retry link"
+    ]
+  },
+  "resync_4cfcd6": {
+    "en": "Sync again",
+    "fa": "دوباره هماهنگ کن",
+    "aliases": [
+      "Resync"
+    ]
+  },
+  "fullscreen_c461db": {
+    "en": "Fullscreen",
+    "fa": "تمام‌صفحه"
+  },
+  "fullscreen_f_672f5f": {
+    "en": "Fullscreen • F",
+    "fa": "تمام‌صفحه • F"
+  },
+  "player_menu_b3a49b": {
+    "en": "Player menu",
+    "fa": "منوی پخش"
+  },
+  "back_10_seconds_b07313": {
+    "en": "Back 10 seconds",
+    "fa": "۱۰ ثانیه عقب"
+  },
+  "back_10_seconds_d24f68": {
+    "en": "Back 10 seconds • ←",
+    "fa": "۱۰ ثانیه عقب • ←"
+  },
+  "forward_10_seconds_26551d": {
+    "en": "Forward 10 seconds",
+    "fa": "۱۰ ثانیه جلو"
+  },
+  "forward_10_seconds_062c7f": {
+    "en": "Forward 10 seconds • →",
+    "fa": "۱۰ ثانیه جلو • →"
+  },
+  "play_pause_d42bcb": {
+    "en": "Play / pause",
+    "fa": "پخش / مکث"
+  },
+  "play_pause_space_972c3b": {
+    "en": "Play / pause • Space",
+    "fa": "پخش / مکث • Space"
+  },
+  "stop_cae7d5": {
+    "en": "Stop",
+    "fa": "توقف"
+  },
+  "audio_tracks_59d03b": {
+    "en": "Audio tracks",
+    "fa": "ترک‌های صوتی"
+  },
+  "subtitle_tracks_fff273": {
+    "en": "Subtitle tracks",
+    "fa": "زیرنویس‌ها"
+  },
+  "mute_unmute_movie_m_890e99": {
+    "en": "Mute / unmute movie • M",
+    "fa": "قطع / وصل صدای فیلم • M"
+  },
+  "movie_volume_0bc225": {
+    "en": "Movie volume",
+    "fa": "صدای فیلم"
+  },
+  "video_timeline_5d5d06": {
+    "en": "Video timeline",
+    "fa": "نوار زمان فیلم"
+  },
+  "open_menu_b40b37": {
+    "en": "Open menu",
+    "fa": "باز کردن منو"
+  },
+  "external_subtitle_d5b32b": {
+    "en": "External subtitle",
+    "fa": "زیرنویس خارجی"
+  },
+  "subtitle_settings_b3ad33": {
+    "en": "Subtitle settings",
+    "fa": "تنظیمات زیرنویس"
+  },
+  "toggle_microphone_542e86": {
+    "en": "Toggle microphone",
+    "fa": "قطع / وصل میکروفون"
+  },
+  "waiting_for_everyone_c18e18": {
+    "en": "Waiting for everyone to catch up…",
+    "fa": "منتظریم همه آماده بشن…",
+    "aliases": [
+      "Waiting for everyone"
+    ]
+  },
+  "members_1044a4": {
+    "en": "Members",
+    "fa": "اعضا"
+  },
+  "members_0240fc": {
+    "en": " Members",
+    "fa": " اعضا"
+  },
+  "chat_460b3a": {
+    "en": "Chat",
+    "fa": "چت"
+  },
+  "chat_78723e": {
+    "en": " Chat",
+    "fa": " چت"
+  },
+  "host_9f4dd9": {
+    "en": " · Host",
+    "fa": " · مدیر"
+  },
+  "host_096771": {
+    "en": " • Host",
+    "fa": " • مدیر"
+  },
+  "microphone_permission_denied_1abcdb": {
+    "en": "Let the app use your mic so your friends can hear you.",
+    "fa": "دسترسی میکروفون رو بده تا دوستات صدات رو بشنون.",
+    "aliases": [
+      "Microphone permission denied"
+    ]
+  },
+  "dismiss_message_e8722f": {
+    "en": "Close message",
+    "fa": "پیام رو ببند",
+    "aliases": [
+      "Dismiss message"
+    ]
+  },
+  "open_ed077f": {
+    "en": "Open",
+    "fa": "باز کن"
+  },
+  "cancel_19766e": {
+    "en": "Cancel",
+    "fa": "بی‌خیال"
+  },
+  "close_7d9eb7": {
+    "en": "Close",
+    "fa": "ببند"
+  },
+  "microphone_186352": {
+    "en": "Microphone",
+    "fa": "میکروفون"
+  },
+  "output_headphones_cb8195": {
+    "en": "Output / headphones",
+    "fa": "خروجی / هدفون"
+  },
+  "rnnoise_suppression_662bef": {
+    "en": "RNNoise suppression",
+    "fa": "نویزگیری RNNoise"
+  },
+  "voice_activation_gate_d7dea4": {
+    "en": "Voice activation (gate)",
+    "fa": "فعال‌سازی صدا با گیت"
+  },
+  "system_default_b04592": {
+    "en": "System default",
+    "fa": "پیش‌فرض سیستم"
+  },
+  "ready_5fa7aa": {
+    "en": "Ready",
+    "fa": "آماده"
+  },
+  "version_92b2c9": {
+    "en": "Version ",
+    "fa": "نسخهٔ "
+  },
+  "advanced_9f088d": {
+    "en": "Advanced",
+    "fa": "پیشرفته"
+  },
+  "hide_advanced_4b6c07": {
+    "en": "Hide advanced",
+    "fa": "بستن تنظیمات پیشرفته"
+  },
+  "subtitles_0ee695": {
+    "en": "Subtitles",
+    "fa": "زیرنویس"
+  },
+  "subtitles_off_6a5216": {
+    "en": "Subtitles off",
+    "fa": "بدون زیرنویس"
+  },
+  "lalezar_relative_to_video_frame_7173cc": {
+    "en": "Lalezar · relative to video frame",
+    "fa": "لاله‌زار · نسبت به کادر فیلم"
+  },
+  "white_3495e7": {
+    "en": "White",
+    "fa": "سفید"
+  },
+  "yellow_19dd83": {
+    "en": "Yellow",
+    "fa": "زرد"
+  },
+  "lavender_60707c": {
+    "en": "Lavender",
+    "fa": "بنفش روشن"
+  },
+  "horizontal_anchor_9a6f68": {
+    "en": "Horizontal anchor",
+    "fa": "جای افقی"
+  },
+  "keep_original_subtitle_styling_8e91d9": {
+    "en": "Keep the original subtitle look",
+    "fa": "ظاهر خود زیرنویس رو نگه دار",
+    "aliases": [
+      "Keep original subtitle styling"
+    ]
+  },
+  "text_order_c56621": {
+    "en": "Text order: ",
+    "fa": "ترتیب متن: "
+  },
+  "reset_appearance_54ba48": {
+    "en": "Reset the look",
+    "fa": "ظاهرش رو برگردون",
+    "aliases": [
+      "Reset appearance"
+    ]
+  },
+  "subtitle_text_order_dee3ba": {
+    "en": "Subtitle text order",
+    "fa": "ترتیب متن زیرنویس"
+  },
+  "choose_the_preview_with_the_correct__f36dcb": {
+    "en": "Pick the preview that reads right. We'll remember it for this subtitle.",
+    "fa": "اون پیش‌نمایشی رو انتخاب کن که درست خونده می‌شه؛ برای همین زیرنویس یادمون می‌مونه.",
+    "aliases": [
+      "Choose the preview with the correct reading order. Saved for this subtitle."
+    ]
+  },
+  "standard_unicode_e17159": {
+    "en": "Standard Unicode",
+    "fa": "یونیکد استاندارد"
+  },
+  "legacy_mixed_text_ea68df": {
+    "en": "Legacy mixed text",
+    "fa": "متن ترکیبی قدیمی"
+  },
+  "decide_later_892c45": {
+    "en": "I'll pick later",
+    "fa": "بعداً انتخاب می‌کنم",
+    "aliases": [
+      "Decide later"
+    ]
+  },
+  "appearance_3907fa": {
+    "en": "Appearance",
+    "fa": "ظاهر"
+  },
+  "font_64d0b3": {
+    "en": "Font",
+    "fa": "فونت"
+  },
+  "size_pixels_at_720p_b4d0a3": {
+    "en": "Size (pixels at 720p)",
+    "fa": "اندازه (پیکسل در 720p)"
+  },
+  "text_color_4a69d0": {
+    "en": "Text color",
+    "fa": "رنگ متن"
+  },
+  "bottom_anchor_84ec25": {
+    "en": "Bottom anchor (%)",
+    "fa": "جای عمودی (درصد)"
+  },
+  "horizontal_anchor_fa366c": {
+    "en": "Horizontal anchor (%)",
+    "fa": "جای افقی (درصد)"
+  },
+  "alignment_9d5978": {
+    "en": "Alignment",
+    "fa": "تراز"
+  },
+  "top_left_a0eda5": {
+    "en": "Top left",
+    "fa": "بالا چپ"
+  },
+  "top_center_18c406": {
+    "en": "Top center",
+    "fa": "بالا وسط"
+  },
+  "top_right_d83cbe": {
+    "en": "Top right",
+    "fa": "بالا راست"
+  },
+  "middle_left_f1ac69": {
+    "en": "Middle left",
+    "fa": "وسط چپ"
+  },
+  "middle_center_9c3c6c": {
+    "en": "Middle center",
+    "fa": "مرکز"
+  },
+  "middle_right_9701b1": {
+    "en": "Middle right",
+    "fa": "وسط راست"
+  },
+  "bottom_left_f5a57b": {
+    "en": "Bottom left",
+    "fa": "پایین چپ"
+  },
+  "bottom_center_21f426": {
+    "en": "Bottom center",
+    "fa": "پایین وسط"
+  },
+  "bottom_right_b4b7cb": {
+    "en": "Bottom right",
+    "fa": "پایین راست"
+  },
+  "outline_width_ce0443": {
+    "en": "Outline width",
+    "fa": "ضخامت حاشیه"
+  },
+  "outline_color_375b9b": {
+    "en": "Outline color",
+    "fa": "رنگ حاشیه"
+  },
+  "shadow_distance_4dd904": {
+    "en": "Shadow distance",
+    "fa": "فاصلهٔ سایه"
+  },
+  "shadow_color_opacity_e64d11": {
+    "en": "Shadow color / opacity",
+    "fa": "رنگ / شفافیت سایه"
+  },
+  "background_opacity_3bf240": {
+    "en": "Background / opacity",
+    "fa": "پس‌زمینه / شفافیت"
+  },
+  "automatic_d461a4": {
+    "en": "Automatic",
+    "fa": "خودکار"
+  },
+  "right_to_left_909fb8": {
+    "en": "Right to left",
+    "fa": "راست‌به‌چپ"
+  },
+  "left_to_right_d6c332": {
+    "en": "Left to right",
+    "fa": "چپ‌به‌راست"
+  },
+  "paragraph_direction_f75b55": {
+    "en": "Paragraph direction",
+    "fa": "جهت نوشتار"
+  },
+  "text_order_c69361": {
+    "en": "Text order",
+    "fa": "ترتیب متن"
+  },
+  "keep_original_ass_styling_981770": {
+    "en": "Keep the original ASS look",
+    "fa": "ظاهر اصلی ASS رو نگه دار",
+    "aliases": [
+      "Keep original ASS styling"
+    ]
+  },
+  "ok_565339": {
+    "en": "OK",
+    "fa": "باشه"
+  },
+  "yes_85a39a": {
+    "en": "Yes",
+    "fa": "آره"
+  },
+  "no_1ea442": {
+    "en": "No",
+    "fa": "نه"
+  },
+  "apply_31e392": {
+    "en": "Apply",
+    "fa": "اعمال"
+  },
+  "restore_defaults_33a392": {
+    "en": "Restore Defaults",
+    "fa": "برگردون به اول"
+  },
+  "save_changes_dd0ae7": {
+    "en": "Save changes",
+    "fa": "ذخیره کن"
+  },
+  "voice_settings_f26471": {
+    "en": "Voice settings",
+    "fa": "تنظیمات گفت‌وگو"
+  },
+  "set_up_your_microphone_headphones_an_e1ed13": {
+    "en": "Pick your mic and headphones, then set the voice volume.",
+    "fa": "میکروفون و هدفونت رو انتخاب کن، بعد بلندی وویس رو تنظیم کن.",
+    "aliases": [
+      "Set up your microphone, headphones and voice volume."
+    ]
+  },
+  "system_default_device_7ff4ad": {
+    "en": "System default device",
+    "fa": "دستگاه پیش‌فرض سیستم"
+  },
+  "background_noise_suppression_3bead4": {
+    "en": "Background noise suppression",
+    "fa": "حذف نویز پس‌زمینه"
+  },
+  "echo_reduction_9434f0": {
+    "en": "Echo reduction",
+    "fa": "کاهش پژواک"
+  },
+  "audio_devices_02f3a8": {
+    "en": "Audio devices",
+    "fa": "دستگاه‌های صوتی"
+  },
+  "microphone_processing_315d15": {
+    "en": "Microphone processing",
+    "fa": "پردازش میکروفون"
+  },
+  "volume_b10fb9": {
+    "en": "Volume",
+    "fa": "سطح صدا"
+  },
+  "gate_threshold_052af8": {
+    "en": "Gate threshold",
+    "fa": "آستانهٔ گیت"
+  },
+  "microphone_gain_a3edde": {
+    "en": "Microphone gain",
+    "fa": "تقویت میکروفون"
+  },
+  "voice_output_gain_c62033": {
+    "en": "Voice output gain",
+    "fa": "صدای افراد"
+  },
+  "member_volume_5cf9a5": {
+    "en": "Member volume",
+    "fa": "صدای عضو"
+  },
+  "value_8e3795": {
+    "en": "Value",
+    "fa": "مقدار"
+  },
+  "no_audio_907f6d": {
+    "en": "No audio",
+    "fa": "بدون صدا"
+  },
+  "audio_delay_f1f2f5": {
+    "en": "Audio delay",
+    "fa": "تأخیر صدا"
+  },
+  "subtitle_delay_825119": {
+    "en": "Subtitle delay",
+    "fa": "تأخیر زیرنویس"
+  },
+  "subtitle_size_55a8a0": {
+    "en": "Subtitle size",
+    "fa": "اندازهٔ زیرنویس"
+  },
+  "original_88d759": {
+    "en": "Original",
+    "fa": "اصلی"
+  },
+  "seek_67ae34": {
+    "en": "Seek",
+    "fa": "جابه‌جایی"
+  },
+  "audio_and_tracks_3c096b": {
+    "en": "Audio and tracks",
+    "fa": "صدا و ترک‌ها"
+  },
+  "room_voice_88110d": {
+    "en": "Room voice",
+    "fa": "گفت‌وگوی اتاق"
+  },
+  "pause_858e4b": {
+    "en": "Pause",
+    "fa": "مکث"
+  },
+  "play_436e61": {
+    "en": "Play",
+    "fa": "پخش"
+  },
+  "mute_8dd685": {
+    "en": "Mute",
+    "fa": "بی‌صدا"
+  },
+  "volume_up_81233d": {
+    "en": "Volume up",
+    "fa": "افزایش صدا"
+  },
+  "volume_down_6ad507": {
+    "en": "Volume down",
+    "fa": "کاهش صدا"
+  },
+  "no_audio_track_480eb1": {
+    "en": "No audio track",
+    "fa": "بدون ترک صوتی"
+  },
+  "seconds_59f006": {
+    "en": "seconds",
+    "fa": "ثانیه"
+  },
+  "language_a4fe65": {
+    "en": "Language",
+    "fa": "زبان"
+  },
+  "settings_74a883": {
+    "en": "Settings",
+    "fa": "تنظیمات"
+  },
+  "network_1744b9": {
+    "en": "Network",
+    "fa": "شبکه"
+  },
+  "direct_002c7c": {
+    "en": "Direct",
+    "fa": "مستقیم"
+  },
+  "system_proxy_16c26f": {
+    "en": "System proxy",
+    "fa": "پراکسی سیستم"
+  },
+  "capacity_ae65d0": {
+    "en": "Capacity",
+    "fa": "ظرفیت"
+  },
+  "public_room_d522a6": {
+    "en": "Public room",
+    "fa": "اتاق عمومی"
+  },
+  "public_rooms_5fefd7": {
+    "en": "Public rooms",
+    "fa": "اتاق‌های عمومی"
+  },
+  "refresh_0e9161": {
+    "en": "Refresh",
+    "fa": "تازه‌سازی"
+  },
+  "more_d47d7c": {
+    "en": "More",
+    "fa": "بیشتر"
+  },
+  "full_008dac": {
+    "en": "Room full",
+    "fa": "جا نداره",
+    "aliases": [
+      "Full"
+    ]
+  },
+  "host_slot_reserved_00e59b": {
+    "en": "Keeping a seat for the host",
+    "fa": "یه جا برای صاحب اتاق نگه داشتیم"
+  },
+  "rejoin_fb5cde": {
+    "en": "Go back in",
+    "fa": "برگشت به اتاق"
+  },
+  "recent_room_afd948": {
+    "en": "Your last room",
+    "fa": "آخرین اتاقت"
+  },
+  "request_to_join_dc80ec": {
+    "en": "Ask to join",
+    "fa": "درخواست ورود"
+  },
+  "waiting_for_approval_10c573": {
+    "en": "Waiting for the host…",
+    "fa": "منتظریم صاحب اتاق تأیید کنه…",
+    "aliases": [
+      "Waiting for approval"
+    ]
+  },
+  "join_requests_a1321f": {
+    "en": "Join requests",
+    "fa": "درخواست‌های ورود"
+  },
+  "accept_89713b": {
+    "en": "Accept",
+    "fa": "قبول"
+  },
+  "decline_a2d285": {
+    "en": "Decline",
+    "fa": "رد"
+  },
+  "reply_c253f4": {
+    "en": "Reply",
+    "fa": "پاسخ"
+  },
+  "cancel_reply_2355f7": {
+    "en": "Cancel reply",
+    "fa": "لغو پاسخ"
+  },
+  "temporary_manager_e13839": {
+    "en": "Temporary manager",
+    "fa": "مدیر موقت"
+  },
+  "dismiss_48845b": {
+    "en": "Dismiss",
+    "fa": "بستن"
+  },
+  "retry_942087": {
+    "en": "Retry",
+    "fa": "تلاش مجدد"
+  },
+  "request_failed_please_try_again_a560bb": {
+    "en": "That didn't work. Give it another try.",
+    "fa": "نشد این بار؛ یه بار دیگه امتحان کن.",
+    "code": "request_failed",
+    "aliases": [
+      "Request failed. Please try again."
+    ]
+  },
+  "the_room_is_full_the_host_slot_is_re_70582c": {
+    "en": "This room's full. We're keeping a seat for the host.",
+    "fa": "این اتاق جا نداره؛ یه جا هم برای صاحب اتاق نگه داشتیم.",
+    "aliases": [
+      "The room is full; the host slot is reserved when absent"
+    ]
+  },
+  "the_room_is_full_c24ebd": {
+    "en": "This room's full right now.",
+    "fa": "این اتاق فعلاً جا نداره.",
+    "code": "room_full",
+    "aliases": [
+      "The room is full"
+    ]
+  },
+  "room_not_found_check_the_code_2492d8": {
+    "en": "Can't find that room. Double-check the code.",
+    "fa": "این اتاق رو پیدا نکردیم. کدش رو یه بار دیگه نگاه کن.",
+    "code": "room_missing",
+    "aliases": [
+      "Room not found; check the code"
+    ]
+  },
+  "your_request_is_already_pending_4f5367": {
+    "en": "Your request's already in. We're waiting for the host.",
+    "fa": "درخواستت رو فرستادیم؛ منتظریم صاحب اتاق جواب بده.",
+    "code": "request_pending",
+    "aliases": [
+      "Your request is already pending"
+    ]
+  },
+  "the_host_declined_your_request_706ceb": {
+    "en": "The host didn't accept your request this time.",
+    "fa": "صاحب اتاق این بار درخواستت رو قبول نکرد.",
+    "code": "join_rejected",
+    "aliases": [
+      "The host declined your request"
+    ]
+  },
+  "your_join_request_timed_out_89123f": {
+    "en": "No reply from the host yet. Try sending your request again.",
+    "fa": "هنوز خبری از صاحب اتاق نیست. درخواستت رو دوباره بفرست.",
+    "code": "request_expired",
+    "aliases": [
+      "Your join request timed out"
+    ]
+  },
+  "this_request_has_expired_237922": {
+    "en": "That request's expired. Send a new one.",
+    "fa": "وقت این درخواست تموم شده. یه درخواست تازه بفرست.",
+    "aliases": [
+      "This request has expired"
+    ]
+  },
+  "the_original_message_is_no_longer_av_de4c6b": {
+    "en": "That original message isn't here anymore.",
+    "fa": "اون پیام اصلی دیگه اینجا نیست.",
+    "code": "reply_missing",
+    "aliases": [
+      "The original message is no longer available"
+    ]
+  },
+  "this_device_is_already_in_this_room_12004f": {
+    "en": "You're already in this room on this device.",
+    "fa": "با این دستگاه همین الان توی این اتاقی.",
+    "code": "already_present",
+    "aliases": [
+      "This device is already in this room"
+    ]
+  },
+  "update_sync_player_to_join_this_room_d60fdc": {
+    "en": "Update Sync Player, then come join.",
+    "fa": "Sync Player رو آپدیت کن، بعد بیا توی اتاق.",
+    "code": "update_required",
+    "aliases": [
+      "Update Sync Player to join this room"
+    ]
+  },
+  "choose_a_file_or_link_for_this_movie_681338": {
+    "en": "Pick your file or link for this movie.",
+    "fa": "فایل یا لینک همین فیلم رو انتخاب کن.",
+    "aliases": [
+      "Choose a file or link for this movie"
+    ]
+  },
+  "connecting_72021e": {
+    "en": "Getting connected…",
+    "fa": "داریم وصل می‌شیم…",
+    "aliases": [
+      "Connecting"
+    ]
+  },
+  "connected_229655": {
+    "en": "You're connected.",
+    "fa": "وصل شدی.",
+    "aliases": [
+      "Connected"
+    ]
+  },
+  "disconnected_04dfac": {
+    "en": "The connection dropped.",
+    "fa": "ارتباط قطع شد.",
+    "aliases": [
+      "Disconnected"
+    ]
+  },
+  "automatic_voice_detection_74ec1c": {
+    "en": "Automatic voice detection",
+    "fa": "تشخیص خودکار گفتار"
+  },
+  "manual_gate_cb5ab4": {
+    "en": "Manual gate",
+    "fa": "گیت دستی"
+  },
+  "size_0_px_at_720p_12a737": {
+    "en": "Size: {0} px at 720p",
+    "fa": "اندازه: {0} پیکسل در 720p"
+  },
+  "bottom_anchor_0_ead4a7": {
+    "en": "Bottom anchor: {0}%",
+    "fa": "جای عمودی: {0}٪"
+  },
+  "outline_0_da7e40": {
+    "en": "Outline: {0}",
+    "fa": "حاشیه: {0}"
+  },
+  "shadow_0_d1c851": {
+    "en": "Shadow: {0}",
+    "fa": "سایه: {0}"
+  },
+  "gate_threshold_0_db_f93780": {
+    "en": "Gate threshold: {0} dB",
+    "fa": "آستانهٔ گیت: {0} dB"
+  },
+  "microphone_gain_0_cf5e95": {
+    "en": "Microphone gain: {0}%",
+    "fa": "تقویت میکروفون: {0}٪"
+  },
+  "voice_output_gain_0_53dd90": {
+    "en": "Voice output gain: {0}%",
+    "fa": "صدای افراد: {0}٪"
+  },
+  "member_volume_0_732d0e": {
+    "en": "Member volume: {0}%",
+    "fa": "صدای این فرد: {0}٪"
+  },
+  "default_lalezar_white_bottom_center__1a7cf5": {
+    "en": "Starts with white Lalezar at the bottom of the movie, above the controls.",
+    "fa": "اولش لاله‌زار سفیده، پایین کادر فیلم و بالای کنترل‌ها.",
+    "aliases": [
+      "Default: Lalezar, white, bottom center. Position is relative to the video, above playback controls."
+    ]
+  },
+  "move_with_the_mouse_player_menu_move_07f00b": {
+    "en": "Use Move with mouse to place subtitles over the movie.",
+    "fa": "برای جابجا کردن زیرنویس روی فیلم، «جابجایی با ماوس» رو بزن."
+  },
+  "aspect_ratio_d7ad33": {
+    "en": "Aspect ratio",
+    "fa": "نسبت تصویر"
+  },
+  "audio_delay_a70fdb": {
+    "en": "Audio delay",
+    "fa": "تأخیر صدا"
+  },
+  "back_10_seconds_839f99": {
+    "en": "Back 10 seconds    ←",
+    "fa": "۱۰ ثانیه عقب    ←"
+  },
+  "conservative_gate_for_echo_reduction_f1ce97": {
+    "en": "Conservative gate for echo reduction; does not replace hardware AEC",
+    "fa": "گیت محافظه‌کارانه برای کاهش پژواک؛ جایگزین حذف اکوی واقعی نیست"
+  },
+  "direct_http_https_url_71f10c": {
+    "en": "Direct HTTP/HTTPS URL:",
+    "fa": "لینک مستقیم HTTP/HTTPS:"
+  },
+  "direct_http_https_video_url_ec4a73": {
+    "en": "Direct HTTP/HTTPS video URL:",
+    "fa": "لینک مستقیم HTTP/HTTPS فیلم:"
+  },
+  "forward_10_seconds_4b5d58": {
+    "en": "Forward 10 seconds    →",
+    "fa": "۱۰ ثانیه جلو    →"
+  },
+  "fullscreen_f_d0b52f": {
+    "en": "Fullscreen    F",
+    "fa": "تمام‌صفحه    F"
+  },
+  "i_have_a_local_copy_82dcf6": {
+    "en": "I've got this movie on my device",
+    "fa": "فایل همین فیلم رو دارم",
+    "aliases": [
+      "I have a local copy"
+    ]
+  },
+  "local_echo_reduction_conservative_ga_fb71e8": {
+    "en": "Local echo reduction (conservative gate)",
+    "fa": "کاهش پژواک (گیت محافظه‌کارانه)"
+  },
+  "louder_25_142be6": {
+    "en": "Louder (+25%)",
+    "fa": "بلندتر (+۲۵٪)"
+  },
+  "microphone_and_headphones_6c0b35": {
+    "en": "Microphone and headphones",
+    "fa": "میکروفون و هدفون"
+  },
+  "microphone_noise_suppression_059168": {
+    "en": "Microphone noise suppression",
+    "fa": "نویزگیری میکروفون"
+  },
+  "move_subtitle_with_mouse_3cddd5": {
+    "en": "Move subtitle with mouse",
+    "fa": "جابجایی زیرنویس با موس"
+  },
+  "mute_m_c50ed3": {
+    "en": "Mute    M",
+    "fa": "بی‌صدا    M"
+  },
+  "no_tracks_in_this_file_c33bb5": {
+    "en": "There aren't any tracks in this file.",
+    "fa": "این فایل ترکی نداره.",
+    "aliases": [
+      "No tracks in this file"
+    ]
+  },
+  "open_direct_link_a98b9f": {
+    "en": "Open direct link",
+    "fa": "باز کردن لینک مستقیم"
+  },
+  "open_external_subtitle_0833f3": {
+    "en": "Open external subtitle",
+    "fa": "باز کردن زیرنویس خارجی"
+  },
+  "open_file_ctrl_o_15febf": {
+    "en": "Open file    Ctrl+O",
+    "fa": "باز کردن فایل    Ctrl+O"
+  },
+  "open_subtitle_ctrl_l_f15f54": {
+    "en": "Open subtitle    Ctrl+L",
+    "fa": "افزودن زیرنویس    Ctrl+L"
+  },
+  "play_direct_link_0d9859": {
+    "en": "Play Direct link",
+    "fa": "پخش لینک مستقیم"
+  },
+  "play_from_youtube_ab8db5": {
+    "en": "Play from YouTube",
+    "fa": "پخش از YouTube"
+  },
+  "quieter_25_36bcc5": {
+    "en": "Quieter (−25%)",
+    "fa": "آرام‌تر (−۲۵٪)"
+  },
+  "rnnoise_processes_microphone_audio_b_f6e081": {
+    "en": "RNNoise processes microphone audio before transmission",
+    "fa": "نویز میکروفون پیش از ارسال با RNNoise پردازش می‌شود"
+  },
+  "resync_this_device_f30066": {
+    "en": "Resync this device",
+    "fa": "همگام‌سازی دوبارهٔ این دستگاه"
+  },
+  "retry_current_link_ce65d3": {
+    "en": "Retry current link",
+    "fa": "تلاش مجدد لینک فعلی"
+  },
+  "subtitle_appearance_b9ce07": {
+    "en": "Subtitle appearance",
+    "fa": "ظاهر زیرنویس"
+  },
+  "subtitle_delay_ea400e": {
+    "en": "Subtitle delay",
+    "fa": "تأخیر زیرنویس"
+  },
+  "subtitle_settings_a58742": {
+    "en": "Subtitle settings",
+    "fa": "تنظیمات زیرنویس"
+  },
+  "subtitle_size_6f551a": {
+    "en": "Subtitle size",
+    "fa": "اندازهٔ زیرنویس"
+  },
+  "use_my_own_link_366439": {
+    "en": "Use my own link",
+    "fa": "لینک خودم رو استفاده کن"
+  },
+  "volume_down_cccc65": {
+    "en": "Volume down    ↓",
+    "fa": "کاهش صدا    ↓"
+  },
+  "volume_up_690bad": {
+    "en": "Volume up    ↑",
+    "fa": "افزایش صدا    ↑"
+  },
+  "youtube_link_80ef81": {
+    "en": "YouTube link",
+    "fa": "لینک YouTube"
+  },
+  "youtube_video_url_fb5020": {
+    "en": "YouTube video URL:",
+    "fa": "لینک ویدئوی YouTube:"
+  },
+  "your_source_for_this_movie_e569b7": {
+    "en": "Your source for this movie",
+    "fa": "منبع شخصی همین فیلم"
+  },
+  "seconds_positive_values_delay_subtit_763dfb": {
+    "en": "seconds; a positive number shows subtitles later",
+    "fa": "ثانیه؛ عدد مثبت، زیرنویس رو دیرتر نشون می‌ده",
+    "aliases": [
+      "seconds; positive values delay subtitles"
+    ]
+  },
+  "size_plain_text_subtitles_474633": {
+    "en": "size; plain text subtitles",
+    "fa": "اندازه؛ برای زیرنویس متنی ساده"
+  },
+  "choose_the_correct_reading_order_sav_dfb40f": {
+    "en": "Pick the order that reads right. We'll remember it for this subtitle.",
+    "fa": "ترتیبی رو انتخاب کن که درست خونده می‌شه؛ برای همین زیرنویس یادمون می‌مونه.",
+    "aliases": [
+      "Choose the correct reading order. Saved for this subtitle."
+    ]
+  },
+  "drag_the_subtitle_enter_to_save_esc__c9f431": {
+    "en": "Drag the subtitle where you want it. Enter saves it; Esc cancels.",
+    "fa": "زیرنویس رو بکش جایی که می‌خوای؛ Enter ذخیره‌اش می‌کنه، Esc هم لغوش می‌کنه.",
+    "aliases": [
+      "Drag the subtitle. Enter to save; Esc to cancel."
+    ]
+  },
+  "speech_gate_advanced_1c1382": {
+    "en": "Speech gate (advanced)",
+    "fa": "گیت گفتار (پیشرفته)"
+  },
+  "join_cancelled_c815c0": {
+    "en": "Join cancelled",
+    "fa": "ورود لغو شد"
+  },
+  "volume_for_0_1_ce9519": {
+    "en": "Volume for {0}: {1}%",
+    "fa": "صدای {0}: {1}٪"
+  },
+  "volume_for_0_4f5c32": {
+    "en": "Volume for {0} (%)",
+    "fa": "صدای {0} (درصد)"
+  },
+  "resume_watching_e836ee": {
+    "en": "Resume watching",
+    "fa": "ادامهٔ تماشا"
+  },
+  "audio_delay_seconds_7a803b": {
+    "en": "Audio delay (seconds)",
+    "fa": "تأخیر صدا (ثانیه)"
+  },
+  "subtitle_delay_seconds_869fcd": {
+    "en": "Subtitle delay (seconds)",
+    "fa": "تأخیر زیرنویس (ثانیه)"
+  },
+  "external_68c114": {
+    "en": "External",
+    "fa": "خارجی"
+  },
+  "audio_track_5bec1e": {
+    "en": "Audio track ",
+    "fa": "ترک صوتی "
+  },
+  "subtitle_6512f0": {
+    "en": "Subtitle ",
+    "fa": "زیرنویس "
+  },
+  "persian_742890": {
+    "en": "Persian",
+    "fa": "فارسی"
+  },
+  "arabic_bafb66": {
+    "en": "Arabic",
+    "fa": "عربی"
+  },
+  "label_d14cb320a4": {
+    "en": "Open media file",
+    "fa": "باز کردن فایل رسانه"
+  },
+  "label_1226090544": {
+    "en": "Local copy of this movie",
+    "fa": "نسخهٔ محلی این فیلم"
+  },
+  "label_e92d0efc6e": {
+    "en": "You got to {1} in {0}.\nWant to keep watching from there?",
+    "fa": "{0} رو تا {1} دیدی.\nاز همون‌جا ادامه بدیم؟",
+    "aliases": [
+      "You watched {0} up to {1}.\nResume from there?"
+    ]
+  },
+  "label_478e2741c2": {
+    "en": "Playback's a bit out of sync. Tap ↻ to line it up again.",
+    "fa": "پخش یه کم ناهماهنگ شده؛ ↻ رو بزن تا دوباره هماهنگ بشه.",
+    "aliases": [
+      "Playback is out of sync; press ↻ to realign."
+    ]
+  },
+  "status_f4c468bd9c": {
+    "en": "Checking your movie…",
+    "fa": "داریم فیلمت رو بررسی می‌کنیم…",
+    "aliases": [
+      "Verifying movie"
+    ]
+  },
+  "status_d403c686f6": {
+    "en": "Getting connected…",
+    "fa": "داریم وصل می‌شیم…",
+    "aliases": [
+      "Connecting"
+    ]
+  },
+  "status_22965568d2": {
+    "en": "You're connected.",
+    "fa": "وصل شدی.",
+    "aliases": [
+      "Connected"
+    ]
+  },
+  "status_04dfac3671": {
+    "en": "The connection dropped.",
+    "fa": "ارتباط قطع شد.",
+    "aliases": [
+      "Disconnected"
+    ]
+  },
+  "switch_language": {
+    "en": "Switch language · فارسی",
+    "fa": "تغییر زبان · English"
+  },
+  "network_options": {
+    "en": "Network & proxy",
+    "fa": "شبکه و پراکسی"
+  },
+  "join_mode": {
+    "en": "Join with a code",
+    "fa": "ورود با کد"
+  },
+  "create_mode": {
+    "en": "Make a room",
+    "fa": "ساخت اتاق"
+  },
+  "room_size": {
+    "en": "How many people?",
+    "fa": "چند نفرید؟"
+  },
+  "private_help": {
+    "en": "Only friends with your code can join.",
+    "fa": "فقط کسی که کد اتاقت رو داره می‌تونه بیاد."
+  },
+  "public_help": {
+    "en": "Your room appears here. You choose who joins.",
+    "fa": "اتاقت توی لیست دیده می‌شه؛ خودت ورودها رو تأیید می‌کنی."
+  },
+  "no_public_rooms": {
+    "en": "No public rooms yet. Got a code? Join your friend.",
+    "fa": "هنوز اتاق عمومی‌ای اینجا نیست. کد داری؟ وارد اتاق دوستت شو."
+  },
+  "microphone_toggle": {
+    "en": "Microphone · click to switch on or off",
+    "fa": "میکروفون · بزن تا روشن یا خاموش بشه"
+  },
+  "media_menu": {
+    "en": "Open media",
+    "fa": "انتخاب فیلم"
+  },
+  "network_intro": {
+    "en": "Choose how Sync Player connects.",
+    "fa": "انتخاب کن برنامه چطور وصل بشه."
+  },
+  "connection_choice": {
+    "en": "Connection",
+    "fa": "روش اتصال"
+  },
+  "network_direct": {
+    "en": "You're using a direct connection.",
+    "fa": "الان مستقیم وصلی.",
+    "aliases": [
+      "Connection: direct"
+    ]
+  },
+  "network_system": {
+    "en": "You're using your system proxy.",
+    "fa": "الان با پراکسی سیستمت وصلی.",
+    "aliases": [
+      "Connection: system proxy"
+    ]
+  },
+  "network_hint": {
+    "en": "Click to switch connection",
+    "fa": "برای عوض کردن روش اتصال بزن"
+  },
+  "settings_playback": {
+    "en": "Playback",
+    "fa": "پخش"
+  },
+  "move_mouse": {
+    "en": "Move with mouse",
+    "fa": "جابجایی با ماوس"
+  },
+  "reset_subtitles": {
+    "en": "Reset subtitle style",
+    "fa": "برگردوندن ظاهر پیش‌فرض زیرنویس"
+  },
+  "deafen_voice": {
+    "en": "Mute room voices",
+    "fa": "قطع صدای وویس بقیه"
+  },
+  "undeafen_voice": {
+    "en": "Unmute room voices",
+    "fa": "وصل صدای وویس بقیه"
+  },
+  "subtitle_font": {
+    "en": "Subtitle font",
+    "fa": "فونت زیرنویس"
+  },
+  "subtitle_color": {
+    "en": "Subtitle color",
+    "fa": "رنگ زیرنویس"
+  },
+  "caption_purple": {
+    "en": "Purple",
+    "fa": "بنفش"
+  },
+  "caption_lavender": {
+    "en": "Lavender",
+    "fa": "یاسی"
+  },
+  "caption_mint": {
+    "en": "Mint",
+    "fa": "سبز نعنایی"
+  },
+  "caption_coral": {
+    "en": "Coral",
+    "fa": "مرجانی"
+  },
+  "caption_cyan": {
+    "en": "Cyan",
+    "fa": "فیروزه‌ای"
+  },
+  "caption_custom_color": {
+    "en": "Custom color",
+    "fa": "رنگ دلخواه"
+  },
+  "caption_hex_color": {
+    "en": "Hex color",
+    "fa": "کد هگز رنگ"
+  },
+  "caption_hex_hint": {
+    "en": "Enter six hexadecimal digits, for example #8080FF.",
+    "fa": "شش رقم هگز وارد کن، مثلاً ‎#8080FF‎."
+  },
+  "player_menu_back": {
+    "en": "Back to playback menu",
+    "fa": "بازگشت به منوی پخش"
+  },
+  "subtitle_size": {
+    "en": "Subtitle size",
+    "fa": "اندازهٔ زیرنویس"
+  },
+  "rounded_dots_font": {
+    "en": "Vazirmatn — rounded dots",
+    "fa": "وزیرمتن — نقطه‌های گرد"
+  },
+  "system_font": {
+    "en": "System font",
+    "fa": "فونت سیستم"
+  },
+  "classic_serif": {
+    "en": "Classic serif",
+    "fa": "سریف کلاسیک"
+  },
+  "notice_error_title": {
+    "en": "That didn't work",
+    "fa": "یه مشکلی پیش اومد",
+    "aliases": [
+      "Something went wrong"
+    ]
+  },
+  "notice_info_title": {
+    "en": "A quick heads-up",
+    "fa": "یه خبر کوچیک",
+    "aliases": [
+      "Notification"
+    ]
+  },
+  "notice_connection_title": {
+    "en": "Connection",
+    "fa": "اتصال"
+  },
+  "join_request_message": {
+    "en": "{0} wants to join you.",
+    "fa": "{0} می‌خواد بیاد توی اتاقت.",
+    "aliases": [
+      "{0} would like to join your room."
+    ]
+  },
+  "join_pending_message": {
+    "en": "Request sent. You can cancel it or try another room.",
+    "fa": "درخواستت رو فرستادیم. می‌تونی لغوش کنی یا یه اتاق دیگه رو انتخاب کنی.",
+    "aliases": [
+      "Your request was sent. You can cancel it or choose another room."
+    ]
+  },
+  "cancel_join_request": {
+    "en": "Cancel request",
+    "fa": "لغو درخواست"
+  },
+  "display_name_needed": {
+    "en": "What should we call you? Add a name, then come join.",
+    "fa": "چی صدات کنیم؟ یه اسم بنویس، بعد بیا توی اتاق.",
+    "aliases": [
+      "Choose a display name to join the room."
+    ]
+  },
+  "voice_service_mic_on": {
+    "en": "Your mic's on.",
+    "fa": "میکروفونت روشنه.",
+    "aliases": []
+  },
+  "voice_service_receive": {
+    "en": "You're in voice chat. Your mic's off.",
+    "fa": "وویس وصله؛ میکروفونت خاموشه.",
+    "aliases": []
+  },
+  "voice_service_mute": {
+    "en": "Turn mic off",
+    "fa": "میکروفون رو خاموش کن",
+    "aliases": []
+  },
+  "voice_reconnecting": {
+    "en": "Getting your voice chat back…",
+    "fa": "داریم وویس رو دوباره وصل می‌کنیم…",
+    "aliases": [
+      "Reconnecting voice",
+      "Reconnecting voice…"
+    ]
+  },
+  "voice_connecting": {
+    "en": "Getting voice chat ready…",
+    "fa": "داریم وویس رو آماده می‌کنیم…",
+    "aliases": [
+      "Connecting voice…"
+    ]
+  },
+  "voice_disconnected": {
+    "en": "Voice chat dropped. Try joining again.",
+    "fa": "وویس قطع شد. یه بار دیگه وصل شو.",
+    "aliases": [
+      "Voice disconnected"
+    ]
+  },
+  "voice_unavailable": {
+    "en": "Can't get voice chat going. Give it another try.",
+    "fa": "وویس وصل نشد؛ یه بار دیگه امتحان کن.",
+    "aliases": [
+      "Voice connection failed",
+      "Voice server configuration unavailable",
+      "Room voice unavailable",
+      "Voice unavailable",
+      "Voice connection or audio device unavailable"
+    ]
+  },
+  "mic_unavailable": {
+    "en": "Can't open your mic. Check its permission and try again.",
+    "fa": "میکروفونت باز نشد؛ دسترسیش رو چک کن و دوباره امتحان کن.",
+    "aliases": [
+      "Microphone unavailable"
+    ]
+  },
+  "voice_output_unavailable": {
+    "en": "Can't play voice chat on that device. Try another output.",
+    "fa": "وویس از این دستگاه پخش نشد؛ یه خروجی دیگه انتخاب کن.",
+    "aliases": [
+      "Voice output unavailable"
+    ]
+  },
+  "server_connection_failed": {
+    "en": "Can't reach the server. Check your connection and its address.",
+    "fa": "به سرور نرسیدیم؛ اینترنتت و آدرسش رو یه نگاه بنداز.",
+    "aliases": [
+      "Server connection failed; check your connection and address"
+    ]
+  },
+  "bad_server_address": {
+    "en": "That server address doesn't look right. Check it and try again.",
+    "fa": "انگار آدرس سرور درست نیست؛ یه بار دیگه چکش کن.",
+    "aliases": [
+      "Invalid WS/WSS server address"
+    ]
+  },
+  "name_required": {
+    "en": "What should we call you? Add a name first.",
+    "fa": "چی صدات کنیم؟ اول یه اسم بنویس.",
+    "aliases": [
+      "Enter a display name (up to 40 characters)"
+    ]
+  },
+  "room_code_required": {
+    "en": "Got the room code? Pop it in here.",
+    "fa": "کد اتاق رو داری؟ همین‌جا بنویسش.",
+    "aliases": [
+      "Enter the room code"
+    ]
+  },
+  "server_message_failed": {
+    "en": "Couldn't read the server's reply. Try connecting again.",
+    "fa": "جواب سرور رو نتونستیم بخونیم؛ دوباره وصل شو.",
+    "aliases": [
+      "Invalid server message",
+      "Server error"
+    ]
+  },
+  "server_needs_update": {
+    "en": "Update the server so we can get going.",
+    "fa": "سرور رو آپدیت کن تا راه بیفتیم.",
+    "aliases": [
+      "Update the server to 1.7 or later",
+      "The server needs an update",
+      "Update the server to enable room voice",
+      "Update the room server for direct links",
+      "Update the server for YouTube"
+    ]
+  },
+  "source_play_failed": {
+    "en": "Can't play this one. Check the file or try another link.",
+    "fa": "این یکی پخش نشد؛ فایل رو چک کن یا یه لینک دیگه بده.",
+    "aliases": [
+      "Could not play this source; check its link and format",
+      "Could not open this media"
+    ]
+  },
+  "source_check_failed": {
+    "en": "Can't check this movie. Try a seekable file or a direct video link.",
+    "fa": "نتونستیم فیلم رو بررسی کنیم؛ یه فایل قابل جلو‌وعقب‌بردن یا لینک مستقیم بده.",
+    "aliases": [
+      "Cannot verify source; choose a seekable file or valid direct link"
+    ]
+  },
+  "movie_duration_different": {
+    "en": "This movie's length doesn't match the room's. Pick the same movie.",
+    "fa": "مدت این فیلم با فیلم اتاق یکی نیست؛ همون فیلم رو انتخاب کن.",
+    "aliases": [
+      "The duration differs from the room movie",
+      "The duration differs from the room movie; choose a copy with the same running time"
+    ]
+  },
+  "movie_control_required": {
+    "en": "Ask the host for playback controls before changing the movie.",
+    "fa": "برای عوض کردن فیلم، از صاحب اتاق کنترل پخش رو بگیر.",
+    "aliases": [
+      "Playback control is required to change the movie",
+      "Ask the host for playback control to change media",
+      "Ask the host for playback control to choose a link",
+      "Ask the host for playback control to choose a video",
+      "Playback control is required to change media",
+      "You are a viewer; ask the host for playback control"
+    ]
+  },
+  "direct_link_invalid": {
+    "en": "That link doesn't look like a direct video link. Try another one.",
+    "fa": "انگار این لینک مستقیم فیلم نیست؛ یه لینک دیگه بده.",
+    "aliases": [
+      "Invalid HTTP/HTTPS direct link"
+    ]
+  },
+  "youtube_link_invalid": {
+    "en": "That YouTube link doesn't look right. Check it and try again.",
+    "fa": "انگار لینک یوتیوب درست نیست؛ یه بار دیگه چکش کن.",
+    "aliases": [
+      "Invalid YouTube URL",
+      "Enter a valid YouTube URL"
+    ]
+  },
+  "youtube_play_failed": {
+    "en": "YouTube won't play this video here. Try another one.",
+    "fa": "یوتیوب این ویدئو رو اینجا پخش نمی‌کنه؛ یه ویدئوی دیگه امتحان کن.",
+    "aliases": [
+      "YouTube did not allow this video to play"
+    ]
+  },
+  "voice_keep_app_open": {
+    "en": "Open Sync Player to keep your voice chat going.",
+    "fa": "Sync Player رو باز کن تا وویست وصل بمونه.",
+    "aliases": [
+      "Open Sync Player to keep room voice connected"
+    ]
+  },
+  "media_setting_failed": {
+    "en": "Couldn't change that setting. Give it another try.",
+    "fa": "این تنظیم عوض نشد؛ یه بار دیگه امتحان کن.",
+    "aliases": [
+      "Could not change media settings"
+    ]
+  },
+  "subtitle_read_failed": {
+    "en": "Can't read this subtitle. Try another file.",
+    "fa": "این زیرنویس خونده نشد؛ یه فایل دیگه رو امتحان کن.",
+    "aliases": [
+      "Could not read subtitle"
+    ]
+  },
+  "text_subtitle_needed": {
+    "en": "Pick a text subtitle first.",
+    "fa": "اول یه زیرنویس متنی انتخاب کن.",
+    "aliases": [
+      "Enable a text subtitle first"
+    ]
+  },
+  "port_number_needed": {
+    "en": "Pop in a port number from 1 to 65535.",
+    "fa": "شمارهٔ پورت رو از ۱ تا ۶۵۵۳۵ بنویس.",
+    "aliases": [
+      "Enter a numeric port",
+      "Port must be between 1 and 65535"
+    ]
+  },
+  "copies_not_ready": {
+    "en": "Let's get everyone's copy ready first.",
+    "fa": "اول بذار نسخهٔ فیلم همه آماده بشه.",
+    "aliases": [
+      "Everyone must prepare a compatible copy first"
+    ]
+  },
+  "file_not_found": {
+    "en": "Can't find that file anymore. Pick it again.",
+    "fa": "اون فایل رو دیگه پیدا نمی‌کنیم؛ دوباره انتخابش کن.",
+    "aliases": [
+      "File not found"
+    ]
+  },
+  "stream_link_invalid": {
+    "en": "That movie link doesn't look right. Ask the host to pick it again.",
+    "fa": "انگار لینک فیلم درست نیست؛ از میزبان بخواه دوباره انتخابش کنه.",
+    "aliases": [
+      "Invalid room stream URL"
+    ]
+  },
+  "app_files_missing": {
+    "en": "Something's missing from the app files. Try getting a fresh copy.",
+    "fa": "انگار یه فایل از برنامه کمه؛ یه نسخهٔ تازه ازش بگیر.",
+    "aliases": [
+      "Qt WebChannel runtime is missing"
+    ]
+  },
+  "file_changed": {
+    "en": "That file changed while we were checking it. Open it again.",
+    "fa": "وسط بررسی، فایل عوض شد؛ دوباره بازش کن.",
+    "aliases": [
+      "The file changed during verification; open it again"
+    ]
+  },
+  "image_subtitle_limits": {
+    "en": "That's an image subtitle. Text styling and dragging aren't available for it.",
+    "fa": "این زیرنویس عکس‌ماننده؛ نمی‌شه فونتش رو عوض کرد یا با موس جابه‌جاش کرد.",
+    "aliases": [
+      "This is an image subtitle; text styling and dragging are unavailable"
+    ]
+  },
+  "youtube_took_too_long": {
+    "en": "YouTube's taking too long. Check your connection or VPN, then try the link again.",
+    "fa": "یوتیوب خیلی طولش داده؛ اینترنتت یا VPN رو چک کن، بعد لینک رو دوباره باز کن.",
+    "aliases": [
+      "YouTube timed out; check your connection or VPN and reopen the link"
+    ]
+  },
+  "setting_more": {
+    "en": "A little more",
+    "fa": "یه کم بیشتر"
+  },
+  "setting_less": {
+    "en": "A little less",
+    "fa": "یه کم کمتر"
+  },
+  "settings_intro": {
+    "en": "Make it feel right for you.",
+    "fa": "هرجوری راحت‌تری تنظیمش کن."
+  },
+  "settings_devices_hint": {
+    "en": "Pick the mic and headphones you want to use.",
+    "fa": "میکروفون و هدفونت رو همین‌جا انتخاب کن."
+  },
+  "settings_playback_hint": {
+    "en": "These controls wake up when a movie's open.",
+    "fa": "یه فیلم که باز کنی، این گزینه‌ها هم فعال می‌شن."
+  },
+  "action_cooldown": {
+    "en": "Too many requests. Try again shortly.",
+    "fa": "درخواست‌های زیادی فرستادی. کمی بعد دوباره تلاش کن.",
+    "code": "action_cooldown"
+  },
+  "player_rotate": {
+    "en": "Rotate the screen",
+    "fa": "صفحه رو بچرخون"
+  },
+  "player_fit": {
+    "en": "Show the whole picture",
+    "fa": "کل تصویر رو ببین"
+  },
+  "player_fill": {
+    "en": "Fill the screen",
+    "fa": "صفحه رو پُر کن"
+  },
+  "player_more": {
+    "en": "More options",
+    "fa": "گزینه‌های بیشتر"
+  },
+  "player_open_media": {
+    "en": "Open a video",
+    "fa": "فیلم باز کن"
+  },
+  "player_settings_group": {
+    "en": "Make it yours",
+    "fa": "تنظیمش کن"
+  },
+  "player_room_group": {
+    "en": "Your room",
+    "fa": "اتاقت"
+  },
+  "player_volume": {
+    "en": "Movie volume",
+    "fa": "صدای فیلم"
+  },
+  "player_seek_seconds": {
+    "en": "{0} seconds",
+    "fa": "{0} ثانیه"
+  },
+  "platform_web": {"en": "Web", "fa": "وب"},
+  "open_room_link": {
+    "fa": "باز کردن لینک اتاق",
+    "en": "Open room link"
+  },
+  "movie_source_scope": {
+    "fa": "فیلم رو کجا باز کنیم؟",
+    "en": "Where should we open this movie?"
+  },
+  "movie_source_personal": {
+    "fa": "فقط برای من باز کن",
+    "en": "Open just for me"
+  },
+  "movie_source_shared": {
+    "fa": "فیلم اتاق رو عوض کن",
+    "en": "Change the room movie"
+  },
+  "movie_source_mismatch": {
+    "fa": "مدت این نسخه با فیلم اتاق فرق داره.",
+    "en": "This copy runs for a different length than the room movie."
+  }
+}

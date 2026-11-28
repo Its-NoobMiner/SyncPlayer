@@ -1,0 +1,8 @@
+-r requirements-desktop.txt
+pytest==8.4.2
+pytest-asyncio==1.2.0
+pyinstaller==6.22.3
+py7zr==1.1.4
+Pillow==13.0.0
+cryptography==46.0.3
+zstandard==0.25.0

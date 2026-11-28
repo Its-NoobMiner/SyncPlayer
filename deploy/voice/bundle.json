@@ -1,0 +1,18 @@
+{
+  "target_release": "1.10.0",
+  "phase": "voice-infrastructure",
+  "installer_revision": 5,
+  "docker_stores_tested": [
+    "28.5.1-classic",
+    "29.1.3-containerd"
+  ],
+  "modifies_room_server": false,
+  "modifies_clients": false,
+  "production_server_tested": false,
+  "images": {
+    "livekit": "sha256:0e20c255a2c17000c52d0631b79737a4216c06bc51df13878768df01261c8dfd",
+    "turn": "sha256:5b1932971b0573eb47c881ce1979b558ca6109b586ff5c79de7772ea37609f3c",
+    "router": "sha256:92fa659751a39ced505c3d78f03387c463372b2b9129400e27edeb49abd347d2",
+    "certbot": "sha256:d9a5b0cd892677dd43fa6f60adba9c06f68d7fd1da09b04f15a7b0f468e4c3f8"
+  }
+}

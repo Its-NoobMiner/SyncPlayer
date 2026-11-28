@@ -1,0 +1,1 @@
+sudo bash -c 'set -euo pipefail; test -f /root/SyncPlayer-Web-Deploy.zip; command -v unzip >/dev/null || { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y unzip; }; unzip -p /root/SyncPlayer-Web-Deploy.zip deploy/install-from-zip.sh | bash -s -- /root/SyncPlayer-Web-Deploy.zip'

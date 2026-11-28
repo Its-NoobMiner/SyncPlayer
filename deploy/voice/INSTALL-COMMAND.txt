@@ -1,0 +1,2 @@
+# From the extracted voice bundle, use your own addresses and DNS names.
+sudo python3 manage.py install --public-ip PUBLIC_IPV4 --bind-ip BIND_IPV4 --voice-domain VOICE_DOMAIN --turn-domain TURN_DOMAIN

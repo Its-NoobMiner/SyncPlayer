@@ -1,0 +1,38 @@
+{
+  "livekit": {
+    "repository": "livekit/livekit-server",
+    "tag": "v1.13.11",
+    "digest": "sha256:04668840140552c7e5d7faf28959cbf2256fb04ea641c4fd23ea69cbf3d7d105",
+    "archive": "livekit.tar.gz",
+    "archive_digest": "sha256:85f987f40ceeed57e7734455c907bbb4a7f161d76dbeb9e16a78ca468cf14918",
+    "image_id": "sha256:0e20c255a2c17000c52d0631b79737a4216c06bc51df13878768df01261c8dfd",
+    "bytes": 42227001
+  },
+  "turn": {
+    "repository": "coturn/coturn",
+    "tag": "4.18.0",
+    "digest": "sha256:59af4221a2c45c1195a1a4a865542b3ea744be1dd8e228d11bde87c6631081cf",
+    "archive": "turn.tar.gz",
+    "archive_digest": "sha256:28d3a92841ade21b4e81a2cf0b2b7a332a913aaaadf1dd80e5dc9b9adc49f420",
+    "image_id": "sha256:5b1932971b0573eb47c881ce1979b558ca6109b586ff5c79de7772ea37609f3c",
+    "bytes": 52527505
+  },
+  "router": {
+    "repository": "library/haproxy",
+    "tag": "3.2-alpine",
+    "digest": "sha256:3c2931ee7070f321b0bde9cbf5c27227d72b43f5862b9f028516fbeff4644fbf",
+    "archive": "router.tar.gz",
+    "archive_digest": "sha256:3f5ebbf538b4d9e6cb2184e7a48d092554b3e1774ae66deff607a565d2e6b706",
+    "image_id": "sha256:92fa659751a39ced505c3d78f03387c463372b2b9129400e27edeb49abd347d2",
+    "bytes": 18259628
+  },
+  "certbot": {
+    "repository": "certbot/certbot",
+    "tag": "latest",
+    "digest": "sha256:398c47284a6d6782825be71685f677ef3a1e65b8b5c278a8b1e99f6da84b4eb9",
+    "archive": "certbot.tar.gz",
+    "archive_digest": "sha256:f98b68b29ea509ab06797d402e2fcebbbb9206216ebcf8f8560e4af6ac4dba2a",
+    "image_id": "sha256:d9a5b0cd892677dd43fa6f60adba9c06f68d7fd1da09b04f15a7b0f468e4c3f8",
+    "bytes": 88384546
+  }
+}

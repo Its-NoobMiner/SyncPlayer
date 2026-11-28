@@ -1,0 +1,7 @@
+SyncPlayer uses the upstream @ffmpeg/core 0.12.10 single-threaded ESM distribution
+(GPL-2.0-or-later) and @ffmpeg/ffmpeg 0.12.15 (MIT).
+Core build source, patches, Dockerfile and dependency refs:
+https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10
+FFmpeg source version: n5.1.4, fetched from the FFmpeg fork specified by that Dockerfile.
+Wrapper source:
+https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/packages/ffmpeg

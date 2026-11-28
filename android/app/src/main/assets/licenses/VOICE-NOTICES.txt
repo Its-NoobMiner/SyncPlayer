@@ -1,0 +1,5 @@
+LiveKit Android SDK 2.29.2 - Copyright LiveKit, Inc.; Apache-2.0.
+Source: https://github.com/livekit/client-sdk-android/tree/v2.29.2
+WebRTC Android 150.7871.04 - Copyright The WebRTC project authors; BSD-3-Clause and upstream component licenses.
+Source: https://github.com/webrtc-sdk/android
+Full Apache-2.0 and WebRTC BSD license texts accompany this notice.

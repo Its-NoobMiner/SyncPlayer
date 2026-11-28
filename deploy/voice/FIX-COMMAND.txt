@@ -1,0 +1,2 @@
+# From the extracted fix bundle, supply your own deployment settings.
+sudo python3 apply_fix.py --base /path/to/SyncPlayer-Voice-Server.zip --public-ip PUBLIC_IPV4 --bind-ip BIND_IPV4 --voice-domain VOICE_DOMAIN --turn-domain TURN_DOMAIN

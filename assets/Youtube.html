@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><style>
+html,body,#player{width:100%;height:100%;margin:0;background:#000;overflow:hidden}
+</style></head><body><div id="player"></div>
+<script>if(!window.AndroidBridge)document.write('<script src="/qtwebchannel.js"><\/script>');</script>
+<script>
+let player=null,ready=false,queued=[],videoId='',lastError='',intents=[],sample=null;
+let bridge=null,offset=0,pending=null,acks=[],lastState=-1,desired=null,seekPending=null;
+function acknowledge(c){if(c&&c.cmdId)acks.push(c.cmdId);}
+function programmatic(){return pending&&performance.now()<pending.until;}
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('player',{width:'100%',height:'100%',videoId:'',playerVars:{playsinline:1,rel:0,origin:window.location.origin},events:{
+  onReady:function(){ready=true;const commands=queued;queued=[];for(const c of commands)command(c);},
+  onStateChange:function(e){
+   const previous=lastState;lastState=e.data;
+   if(seekPending&&performance.now()<seekPending.until)return;
+   if(programmatic()){
+    const c=pending.command;
+    if((c.type==='play'&&e.data===1)||(c.type==='pause'&&e.data===2)||(c.type==='load'&&e.data===5)){
+     acknowledge(c);pending=null;
+    }
+    return;
+   }
+   if(e.data===1&&(previous===2||previous===5)&&desired!==1){desired=1;intents.push({action:'play'});}
+   if(e.data===2&&previous===1&&desired!==2){desired=2;intents.push({action:'pause'});}
+  },
+  onError:function(e){lastError='YouTube player error '+e.data;}
+ }});
+}
+function command(c){
+ if(!ready){queued=queued.filter(x=>x.type!==c.type);queued.push(c);return;}
+ if(c.videoId&&c.type!=='load'&&c.videoId!==videoId)return;
+ if(c.type==='load'){
+  if(c.videoId===videoId){acknowledge(c);return;}
+  videoId=c.videoId;intents=[];sample=null;lastState=-1;desired=2;lastError='';seekPending=null;
+  pending={command:c,until:performance.now()+5000};player.cueVideoById({videoId:videoId,startSeconds:0});
+ }else if(c.type==='play'||c.type==='pause'){
+  desired=c.type==='play'?1:2;
+  if(player.getPlayerState()===desired){acknowledge(c);return;}
+  pending={command:c,until:performance.now()+3000};
+  if(c.type==='play')player.playVideo();else player.pauseVideo();
+ }else if(c.type==='seek'){
+  seekPending={command:c,until:performance.now()+3000};sample=null;player.seekTo(c.position,true);
+ }else if(c.type==='volume')player.setVolume(c.value);
+ else if(c.type==='mute')player.mute();
+ else if(c.type==='unmute')player.unMute();
+}
+function status(){
+ if(lastError){const error=lastError;lastError='';return {kind:'error',videoId:videoId,message:error};}
+ if(!ready)return {kind:'loading'};
+ const now=performance.now(),position=player.getCurrentTime()||0,state=player.getPlayerState();
+ if(seekPending){
+  if(Math.abs(position-seekPending.command.position)<.3&&state!==3){acknowledge(seekPending.command);seekPending=null;}
+  else if(now>seekPending.until)seekPending=null;
+ }
+ if(sample&&!programmatic()&&!seekPending&&sample.id===videoId&&state!==3){
+  const expected=sample.position+(sample.state===1?(now-sample.at)/1000:0);
+  if(Math.abs(position-expected)>.6&&sample.state!==3)intents.push({action:'seek',position:position});
+ }
+ sample={position:position,state:state,at:now,id:videoId};
+ const actions=intents.splice(0),confirmed=acks.splice(0);
+ return {kind:'position',videoId:videoId,position:position,duration:player.getDuration()||0,state:state,
+  sampleAt:now/1000+offset,intents:actions,acks:confirmed};
+}
+function calibrate(){const before=performance.now();bridge.clock(function(host){offset=host-(before+performance.now())/2000;});}
+window.syncplayer={command:command,status:status};
+function attachBridge(value){
+ bridge=value;
+ if(bridge.command)bridge.command.connect(function(value){command(JSON.parse(value));});
+ calibrate();bridge.ready();setInterval(calibrate,10000);
+ setInterval(function(){bridge.publish(JSON.stringify(status()));},100);
+}
+if(window.AndroidBridge)attachBridge({clock:function(callback){callback(Number(AndroidBridge.clock()));},ready:function(){AndroidBridge.ready();},publish:function(value){AndroidBridge.publish(value);}});
+else new QWebChannel(qt.webChannelTransport,function(channel){attachBridge(channel.objects.syncbridge);});
+</script><script src="https://www.youtube.com/iframe_api"></script></body></html>

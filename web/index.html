@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c1018"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sync Player">
+  <title>Sync Player</title><link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon.png"><link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/src/app.css">
+</head>
+<body>
+  <header class="appbar">
+    <button id="drawer-open" class="icon-button" data-icon="menu" data-label="menu"></button>
+    <button class="brand" id="apps-open" type="button" aria-haspopup="dialog" data-label="appsTitle"><img src="/icon.svg" alt="" width="36" height="36"><span>Sync Player<small>WATCH TOGETHER</small></span></button>
+    <div class="header-actions">
+      <button id="mic" class="icon-button voice-only" data-icon="microphone" data-label="microphone" aria-pressed="false" hidden></button>
+      <button id="deafen" class="icon-button voice-only" data-icon="headphones" data-label="deafen" aria-pressed="false" hidden></button>
+      <button id="voice-unlock" class="icon-button" data-icon="volume" data-label="voiceUnlock" hidden></button>
+      <button id="language" class="icon-button" data-icon="globe" data-label="language"></button>
+      <button id="people" class="icon-button" data-icon="people" data-label="members" hidden><span id="request-dot" hidden></span></button>
+    </div>
+  </header>
+  <main>
+    <section id="lobby" class="lobby">
+      <section class="card welcome">
+        <div class="card-heading"><span class="icon-tile" data-icon="play"></span><div><h1 data-i="welcome"></h1><p data-i="welcomeHint"></p></div></div>
+        <form id="lobby-form">
+          <label class="field"><span data-i="name"></span><input id="name" autocomplete="nickname" maxlength="40" required data-placeholder="nameHint"></label>
+          <div class="tabs" role="tablist" data-label="roomMode"><button id="mode-join" type="button" role="tab" aria-selected="true" aria-controls="join-fields" data-i="join"></button><button id="mode-create" type="button" role="tab" aria-selected="false" aria-controls="create-fields" data-i="create"></button></div>
+          <div id="join-fields" role="tabpanel" aria-labelledby="mode-join"><label class="field"><span data-i="code"></span><input id="code" dir="ltr" spellcheck="false" maxlength="12" autocapitalize="characters" data-placeholder="codeHint"></label><button id="join" class="button primary wide" type="submit"><span data-icon="play"></span><span data-i="join"></span></button></div>
+          <div id="create-fields" role="tabpanel" aria-labelledby="mode-create" hidden><label class="range-label" for="capacity"><span data-i="capacity"></span><output id="capacity-value">2</output></label><input id="capacity" class="wide" type="range" min="2" max="8" value="2" data-label="capacity"><label class="setting public-setting"><div><strong data-i="public"></strong><p data-i="publicHint"></p></div><input id="public" class="switch" type="checkbox"></label><button id="create" class="button primary wide" type="button"><span data-icon="plus"></span><span data-i="create"></span></button></div>
+          <details class="connection-settings"><summary><span data-icon="network"></span><span data-i="serverSettings"></span><span data-icon="chevron"></span></summary><label class="field"><span data-i="server"></span><input id="server" dir="ltr" type="url" spellcheck="false" inputmode="url" required></label></details>
+        </form>
+      </section>
+      <section class="card directory"><div class="section-heading"><h2><span data-i="publicRooms"></span><span id="room-count" class="badge">0</span></h2><button id="refresh" class="icon-button outlined" data-icon="sync" data-label="refresh"></button></div><section id="recent-room" class="invite" hidden><div><strong id="recent-code" dir="ltr"></strong><small data-i="rejoinHint"></small></div><button id="rejoin" class="button secondary" data-i="rejoin"></button></section><div id="rooms" class="room-list"></div><div id="directory-empty" class="empty"><span class="empty-icon" data-icon="people"></span><strong data-i="noRooms"></strong><p data-i="noRoomsHint"></p></div><button id="load-more" class="button quiet wide" data-i="moreRooms" hidden></button><p id="directory-status" class="muted status-line" role="status"></p></section>
+    </section>
+    <section id="room" class="room" hidden>
+      <div class="room-layout">
+        <section class="cinema">
+          <div id="player" class="player" tabindex="0" aria-haspopup="true">
+            <div id="stage" class="stage">
+              <video id="video" playsinline webkit-playsinline preload="auto" crossorigin="anonymous"></video>
+              <div id="placeholder" class="empty video-empty"><span class="empty-icon" data-icon="play"></span><h2 data-i="noMovie"></h2><p data-i="noMovieHint"></p><button id="choose-empty" class="button secondary"><span data-icon="open"></span><span data-i="chooseMovie"></span></button></div>
+              <div id="captions" class="captions" hidden></div><div id="feedback" class="feedback" role="status" hidden></div>
+              <button id="play-unlock" class="button glass play-unlock" data-i="playUnlock" hidden></button>
+              <div id="buffering" class="buffering" hidden><span class="spinner"></span></div>
+            </div>
+            <div id="fullscreen-bar" class="fullscreen-bar" hidden><button id="rotate" class="icon-button" data-icon="rotate" data-label="rotate"></button><strong id="fullscreen-name">Sync Player</strong><button id="exit-fullscreen" class="icon-button" data-icon="close" data-label="exitFullscreen"></button></div>
+            <div class="player-dock" dir="ltr">
+              <div class="timeline"><time id="current">0:00</time><input id="seek" type="range" min="0" max="1" step=".01" value="0" data-label="seek" disabled><time id="duration">0:00</time></div>
+              <div class="transport">
+                <button id="subtitles" class="icon-button" data-icon="subtitles" data-label="subtitles" aria-expanded="false"></button>
+                <button id="audio" class="icon-button" data-icon="audio" data-label="audio" aria-expanded="false"></button>
+                <button id="back" class="icon-button" data-icon="back" data-label="back" disabled></button>
+                <button id="play" class="icon-button play" data-icon="play" data-label="play" disabled></button>
+                <button id="forward" class="icon-button" data-icon="forward" data-label="forward" disabled></button>
+                <button id="volume" class="icon-button" data-icon="volume" data-label="volume" aria-expanded="false"></button>
+                <button id="fullscreen" class="icon-button" data-icon="fullscreen" data-label="fullscreen"></button>
+              </div>
+            </div>
+            <div id="player-menu" class="popover glass" role="group" hidden></div>
+          </div>
+          <div class="movie-details"><div class="movie-heading"><div><h1 id="movie-title" data-i="noMovie"></h1><p class="muted"><span data-i="room"></span> <button id="copy-code" class="inline-code" dir="ltr"></button> <span id="room-size" dir="ltr"></span></p></div><button id="leave" class="icon-button outlined" data-icon="exit" data-label="leave"></button></div><p id="room-status" role="status"></p><button id="open-room-link" class="button secondary" type="button" data-i="open_room_link" hidden></button><p id="movie-error" class="inline-error" hidden></p></div>
+        </section>
+        <aside id="social" class="social card"><div class="section-heading"><h2 data-i="yourRoom"></h2><button id="social-close" class="icon-button" data-icon="close" data-label="close"></button></div><div class="invite"><div><small data-i="invite"></small><strong id="invite-code" dir="ltr"></strong></div><button id="copy" class="icon-button outlined" data-icon="copy" data-label="copy"></button></div><div class="tabs" role="tablist"><button id="members-tab" role="tab" aria-selected="true" aria-controls="members-panel" data-i="members"></button><button id="chat-tab" role="tab" aria-selected="false" aria-controls="chat-panel"><span data-i="chat"></span><span id="chat-badge" class="badge">0</span></button></div><section id="members-panel" class="social-panel" role="tabpanel" aria-labelledby="members-tab"><div id="requests"></div><ul id="members" class="members"></ul></section><section id="chat-panel" class="social-panel" role="tabpanel" aria-labelledby="chat-tab" hidden><ul id="messages" class="messages"></ul><p id="chat-empty" class="empty" data-i="chatHint"></p><div id="reply" class="reply" hidden><span id="reply-text"></span><button id="reply-close" class="icon-button" data-icon="close" data-label="cancel"></button></div><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="500" autocomplete="off" data-placeholder="messageHint" data-label="message"><button class="icon-button primary" data-icon="send" data-label="send" type="submit"></button></form></section><p id="connection" class="connection muted" role="status"></p></aside>
+      </div>
+    </section>
+  </main>
+  <footer><span>SYNC PLAYER</span><span>1.10.0 · WEB</span></footer>
+  <input id="file" type="file" hidden><input id="subtitle-file" type="file" accept=".srt,.vtt" hidden><dialog id="drawer" class="drawer"><div class="section-heading"><h2>Sync Player</h2><button class="icon-button" data-close="drawer" data-icon="close" data-label="close"></button></div><div class="drawer-group"><h3 data-i="settings"></h3><button id="settings-open" class="menu-item"><span data-icon="settings"></span><span data-i="settings"></span></button></div><small class="drawer-version">Sync Player · 1.10.0</small></dialog>
+  <dialog id="apps-dialog" class="apps-dialog" aria-labelledby="apps-title">
+    <button type="button" class="icon-button apps-close" data-close="apps-dialog" data-icon="close" data-label="close" autofocus></button>
+    <img class="apps-mascot" src="/download-mascot.png" alt="" loading="lazy">
+    <h2 id="apps-title" data-i="appsTitle"></h2>
+    <p class="apps-intro" data-i="appsIntro"></p>
+    <div id="apps-links" class="apps-links" hidden>
+      <a id="apps-windows" class="app-download" download>
+        <span class="apps-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span>
+        <strong data-i="appsWindows"></strong><span id="apps-windows-version" class="apps-version" dir="ltr"></span>
+      </a>
+      <a id="apps-android" class="app-download" download>
+        <span class="apps-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+        <strong data-i="appsAndroid"></strong><span id="apps-android-version" class="apps-version" dir="ltr"></span>
+      </a>
+    </div>
+    <p id="apps-status" class="apps-status" role="status"></p>
+    <button type="button" class="button secondary apps-dismiss" data-close="apps-dialog" data-i="appsLater"></button>
+  </dialog>
+  <dialog id="source-scope" class="sheet"><div class="section-heading"><h2 data-i="movie_source_scope"></h2><button class="icon-button" data-close="source-scope" data-icon="close" data-label="close"></button></div><button id="scope-personal" class="button primary wide" data-i="movie_source_personal"></button><button id="scope-shared" class="button secondary wide" data-i="movie_source_shared"></button></dialog>
+  <dialog id="source" class="sheet"><div class="sheet-handle"></div><div class="section-heading"><h2 data-i="directLink"></h2><button class="icon-button" data-close="source" data-icon="close" data-label="close"></button></div><form id="source-form"><label class="field"><span data-i="movieUrl"></span><input id="url" type="url" dir="ltr" required placeholder="https://…/movie.mp4" inputmode="url"></label><p class="muted hint" data-i="linkHint"></p><button class="button primary wide" data-i="openLink"></button></form></dialog>
+  <dialog id="settings" class="sheet settings"><div class="sheet-handle"></div><div class="section-heading"><h2><span class="icon-tile" data-icon="settings"></span><span data-i="settings"></span></h2><button class="icon-button" data-close="settings" data-icon="close" data-label="close"></button></div><section class="setting-card" id="movie-audio-settings"><h3><span data-icon="volume"></span><span data-i="movieAudio"></span></h3><label class="range-label" for="movie-volume"><span data-i="volume"></span><output id="volume-value">80%</output></label><input id="movie-volume" type="range" min="0" max="100" value="80" class="wide"><p id="volume-hint" class="muted hint" data-i="localHint"></p><label class="field"><span data-i="output"></span><select id="movie-output"></select></label></section><section class="setting-card" id="caption-settings"><h3><span data-icon="subtitles"></span><span data-i="subtitleSettings"></span></h3><label class="range-label" for="caption-size"><span data-i="textSize"></span><output id="caption-size-value">100%</output></label><input id="caption-size" type="range" min="70" max="180" step="10" value="100" class="wide"><label class="field"><span data-i="subtitle_color"></span><select id="caption-color">
+    <option value="#8080ff" data-i="caption_purple"></option><option value="#ffffff" data-i="white_3495e7"></option><option value="#ffff00" data-i="yellow_19dd83"></option>
+    <option value="#b2a1ff" data-i="caption_lavender"></option><option value="#80cbc4" data-i="caption_mint"></option><option value="#ffb4ab" data-i="caption_coral"></option>
+    <option value="#00ffff" data-i="caption_cyan"></option><option value="custom" data-i="caption_custom_color"></option></select></label>
+    <label class="setting caption-look"><span data-i="caption_custom_color"></span><input id="caption-custom-color" type="color" value="#8080ff"></label>
+    <label class="range-label caption-look" for="caption-outline"><span data-i="caption_outline"></span><output id="caption-outline-value">2</output></label>
+    <input id="caption-outline" type="range" min="0" max="8" step="1" value="2" class="wide">
+    <label class="range-label caption-look" for="caption-shadow"><span data-i="caption_shadow"></span><output id="caption-shadow-value">3</output></label>
+    <input id="caption-shadow" type="range" min="0" max="12" step="1" value="3" class="wide">
+    <label class="setting"><span data-i="captionBackground"></span><input id="caption-background" type="checkbox" class="switch" checked></label></section><section class="setting-card"><h3><span data-icon="microphone"></span><span data-i="voiceSettings"></span></h3><p class="muted hint" data-i="micHint"></p><label class="field"><span data-i="microphone"></span><select id="voice-input"></select></label><label class="field"><span data-i="output"></span><select id="voice-output"></select></label><button id="voice-audio-unlock" class="button secondary wide" data-i="voiceUnlock"></button></section><p class="muted hint" data-i="browserHint"></p></dialog>
+  <dialog id="member" class="sheet"><div class="sheet-handle"></div><div class="section-heading"><h2 id="member-name"></h2><button class="icon-button" data-close="member" data-icon="close" data-label="close"></button></div><label class="range-label" for="member-volume"><span data-i="memberVolume"></span></label><input id="member-volume" type="range" min="0" max="100" value="100" class="wide"><form id="permissions"><label class="setting"><span data-i="canControl"></span><input id="can-control" type="checkbox" class="switch"></label><label class="setting"><span data-i="canSpeak"></span><input id="can-speak" type="checkbox" class="switch"></label><button class="button primary wide" data-i="save"></button></form></dialog>
+  <dialog id="pending" class="sheet"><div class="empty"><span class="spinner"></span><h2 data-i="pending"></h2><p data-i="pendingHint"></p><button id="cancel-join" class="button secondary" data-i="cancel"></button></div></dialog>
+  <div id="toasts" class="toasts" aria-live="polite" aria-relevant="additions"></div>
+  <script src="/vendor/VoicePolicy.js"></script><script src="/vendor/livekit-client.js"></script><script type="module" src="/src/app.js"></script>
+<dialog id="resume-movie"><h2 data-i="resume_saved_position"></h2><p id="resume-time"></p><button id="resume-accept" data-i="resume_watching_e836ee"></button><button id="resume-start" data-i="restart_movie"></button></dialog>
+<dialog id="reconnecting"><h2 data-i="connection_interrupted"></h2><progress></progress><button id="cancel-reconnect" data-i="cancel"></button></dialog>
+</body></html>

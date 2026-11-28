@@ -1,0 +1,9 @@
+{
+  "name": "mediabunny",
+  "version": "1.66.0",
+  "source": "https://github.com/Vanilagy/mediabunny",
+  "license": "MPL-2.0",
+  "sha256": "c26f218c23c3d2e97574c9399a75dccb91ceddcac3a6fd4593e9a390320b494a",
+  "corresponding_source": "mediabunny-source/",
+  "modifications": "Unmodified npm bundle and source files"
+}

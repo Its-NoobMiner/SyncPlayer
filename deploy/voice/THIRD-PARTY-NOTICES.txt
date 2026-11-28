@@ -1,0 +1,26 @@
+Offline images are the unmodified official linux/amd64 distributions, pinned
+by manifest digest and image ID in images.lock.json. Their included copyright
+notices and license files remain in the image layers.
+
+LiveKit server — Apache-2.0
+Source: https://github.com/livekit/livekit/tree/v1.13.11
+Image: https://hub.docker.com/r/livekit/livekit-server
+
+coturn — BSD-3-Clause
+Source: https://github.com/coturn/coturn/tree/4.18.0
+Image and build files: https://github.com/coturn/coturn/tree/master/docker/coturn
+
+HAProxy — GPL-2.0, with portions under their respective included licenses
+Source: https://www.haproxy.org/download/3.2/src/
+Official Docker build sources: https://github.com/docker-library/haproxy
+Image: https://hub.docker.com/_/haproxy
+
+Certbot — Apache-2.0
+Source: https://github.com/certbot/certbot
+Official Docker build sources: https://github.com/certbot/certbot/tree/master/tools/docker
+Image: https://hub.docker.com/r/certbot/certbot
+
+Base distributions and bundled runtime dependencies retain their upstream
+licenses. Consult /usr/share/doc and the corresponding upstream image sources.
+The source archive includes the offline image builder and complete immutable
+image metadata; no production API secrets, room tokens or TLS keys are included.

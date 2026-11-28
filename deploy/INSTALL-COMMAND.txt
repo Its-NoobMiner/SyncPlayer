@@ -1,0 +1,3 @@
+# From extracted source, replace all example values with your own.
+# Review deployment scripts before running as root.
+sudo bash deploy/install.sh PUBLIC_IPV4 BIND_IPV4 VOICE_DOMAIN TURN_DOMAIN

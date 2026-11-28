@@ -1,0 +1,1 @@
+sudo bash -c 'set -e; test -f /root/SyncPlayer-Web-Deploy.zip; if ! command -v unzip >/dev/null; then apt-get update; apt-get install -y unzip; fi; stage=$(mktemp -d /root/syncplayer-web.XXXXXX); unzip -q /root/SyncPlayer-Web-Deploy.zip -d "$stage"; bash "$stage/deploy/install-or-update.sh" "$stage/syncplayer-web-dist" "mobile-web-$(date -u +%Y%m%d-%H%M%S)"'

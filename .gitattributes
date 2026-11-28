@@ -1,0 +1,11 @@
+* text=auto
+*.sh text eol=lf
+deploy/*.service text eol=lf
+deploy/*.conf text eol=lf
+deploy/*.txt text eol=lf
+
+*.kt text eol=lf
+*.kts text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf

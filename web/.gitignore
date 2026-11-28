@@ -1,0 +1,7 @@
+node_modules/
+dist/
+qa/*.png
+qa/*.mp4
+qa/*.log
+__pycache__/
+*.pyc
