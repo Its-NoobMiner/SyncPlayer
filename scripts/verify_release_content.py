@@ -35,7 +35,7 @@ for path in (portable,ROOT/f'dist/SyncPlayer-{__version__}/SyncPlayer/SyncPlayer
 
     reader=CArchiveReader(str(path));pyz=reader.open_embedded_archive('PYZ.pyz')
 
-    for module in ('app','connection','server','protocol','voice_rtc','webrtc_voice','network','room_lobby','room_store','i18n','notifications','settings_widgets','action_guard','ui_theme','subtitles'):
+    for module in ('app','connection','server','protocol','voice_rtc','webrtc_voice','network','room_lobby','room_store','i18n','notifications','settings_widgets','action_guard','ui_theme','subtitles','desktop_updates','update_policy'):
 
         source=compile((ROOT/f'syncplayer/{module}.py').read_bytes(),'SOURCE','exec',dont_inherit=True,optimize=0)
 

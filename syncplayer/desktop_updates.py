@@ -119,7 +119,7 @@ class DesktopUpdates(QObject):
         def worker():
             try:
                 result = fetch_windows_update()
-            except (OSError, ValueError, KeyError, TypeError):
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 self.checked.emit(None, manual, False)
             else:
                 self.checked.emit(result, manual, True)

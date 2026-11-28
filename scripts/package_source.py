@@ -47,6 +47,7 @@ assert apk is not None, 'Build the signed Android release first'
 android_report=json.loads((root/'qa/android-release.json').read_text(encoding='utf-8'))
 client_downloads={
     'windows': (dist/WINDOWS_PORTABLE, __version__),
+    'windows_installer': (dist/WINDOWS_SETUP, __version__),
     'android': (apk, android_report['version']),
 }
 published_checksums=dict(line.split("  ",1)[::-1] for line in (root.parent/'SHA256SUMS.txt').read_text(encoding='ascii').splitlines()) if server_only else {}
