@@ -192,6 +192,9 @@ private fun fa(value:Any)=if(Strings.language=="fa")value.toString().map {if(it 
                     Box(if(full)Modifier.weight(1f).fillMaxWidth() else Modifier.fillMaxWidth().weight(1f,fill=false)) {
                         if(state.mode=="youtube")Box(Modifier.fillMaxWidth().aspectRatio(16f/9)){
                             YoutubeView(model)
+                            if(state.loaded&&state.playbackHeld)Button(onClick={model.togglePlay()},modifier=Modifier.align(Alignment.Center)) {
+                                Text(tr("play_pause_d42bcb"))
+                            }
                             IconButton(onClick={openMediaMenu(androidx.compose.ui.geometry.Offset.Zero)},modifier=Modifier.align(Alignment.TopStart)){Icon(Icons.Default.FolderOpen,tr("player_open_media"))}
                         }
                         else MobilePlayer(model,full,{full=it},{captions=true},openSubtitle,::openMediaMenu,voiceActions,Modifier.fillMaxWidth(),

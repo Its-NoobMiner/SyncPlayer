@@ -16,6 +16,7 @@ class YoutubeCoordinator {
     private var previous:RoomTimeline?=null
     private var alignment=false
     fun reset(){pending.clear();at=0.0;position=0.0;playback=-1;previous=null;alignment=false;intentUntil=0.0;driftSince=null}
+    fun realign(){previous=null;intentUntil=0.0;driftSince=null}
     fun command(value:JSONObject,now:Double):JSONObject? {
         val kind=value.getString("type")
         if(kind in listOf("load","play","pause","seek")) {

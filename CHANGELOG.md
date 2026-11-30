@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.11.1 · Android maintenance
+
+- Fullscreen brightness can reach the phone's lowest supported brightness without changing system preferences.
+- Playback pauses when the app goes into the background. Press Play after returning to resume. In a shared room, other viewers keep playing.
+- Added an isolated Next.js and TypeScript preview for the site and release studio, with per-platform drafts, bilingual alert previews, publish and withdrawal, and activity history.
+
+### فارسی
+
+- تنظیم نور در حالت تمام‌صفحه تا پایین‌ترین حد گوشی می‌رسد و به تنظیمات عمومی دستگاه دست نمی‌زند.
+- با رفتن به برنامه‌ای دیگر پخش مکث می‌کند. پس از بازگشت با Play ادامه بدهید. در اتاق مشترک، پخش بقیه ادامه دارد.
+- پیش‌نمایش جداگانهٔ سایت و پنل مدیریت با Next.js و TypeScript اضافه شد. پنل پیش‌نویس هر پلتفرم، پیش‌نمایش اعلان فارسی و انگلیسی، انتشار آزمایشی و تاریخچه را دارد.
+
+
 ## 1.11.0
 
 - Added manual update checks in Settings and startup notifications on Windows, Android and web.
