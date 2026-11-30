@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.1-web.2
+
+- Moved the GitHub link beside the language button and removed connection settings from the web interface.
+
+### فارسی
+
+- لینک گیت‌هاب کنار دکمهٔ زبان قرار گرفت و تنظیمات اتصال از رابط وب حذف شد.
+
 ## 1.11.1-web.1
 
 - The live lobby now introduces SyncPlayer with an in-product screenshot and direct links to native downloads and GitHub releases.

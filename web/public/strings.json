@@ -2602,9 +2602,5 @@
   "web.siteDownload": {
     "fa": "دانلود برنامه",
     "en": "Download the app"
-  },
-  "web.siteReleases": {
-    "fa": "نسخه‌ها در گیت‌هاب",
-    "en": "GitHub Releases"
   }
 }

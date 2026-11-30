@@ -94,7 +94,7 @@ on('apps-open','click',openDownloads);
 on('lobby-download','click',openDownloads);
 on('drawer-open','click',()=>openDialog('drawer'));
 on('language','click',()=>{language=language==='fa'?'en':'fa';translate();});
-$('server').value=storage.get('server')||(location.hostname==='127.0.0.1'||location.hostname==='localhost'?'ws://127.0.0.1:8765':`wss://${location.host}/ws`);
+const coordinatorUrl=storage.get('server')||(location.hostname==='127.0.0.1'||location.hostname==='localhost'?'ws://127.0.0.1:8765':`wss://${location.host}/ws`);
 $('name').value=storage.get('name');$('code').value=storage.get('room');
 function chooseMode(next){mode=next;show('join-fields',mode==='join');show('create-fields',mode==='create');for(const name of ['join','create']){$('mode-'+name).setAttribute('aria-selected',String(name===mode));$('mode-'+name).tabIndex=name===mode?0:-1;}}
 on('mode-join','click',()=>chooseMode('join'));on('mode-create','click',()=>chooseMode('create'));
@@ -113,17 +113,17 @@ function restoreLink(){
   if($('name').value.trim())connect(false,code,true);
 }
 function connect(create=false,code=$('code').value.trim().toUpperCase(),fromLink=false){
-  const name=$('name').value.trim();let url=$('server').value.trim();if(!name){$('name').focus();notify(t('nameRequired'));return;}
+  const name=$('name').value.trim();if(!name){$('name').focus();notify(t('nameRequired'));return;}
   if(!create&&!/^[A-Z2-9]{10}$/.test(code)){$('code').focus();$('code').setCustomValidity(t('codeHint'));$('code').reportValidity();return;}$('code').setCustomValidity('');
   if(!fromLink)clearRestore();
   try {
-    url=new URL(url).href;
+    const url=new URL(coordinatorUrl).href;
     const resume=storage.get('ticket:'+url+':'+code);
     const restore=Boolean(resume&&fromLink&&!create);
     if(fromLink&&!restore)return;
     if(client.connect(url,{name,code,create,capacity:Number($('capacity').value),public:$('public').checked,resume,...(restore?{restore:true}:{})})){
       restoringRoom=restore?code:'';
-      storage.set('name',name);storage.set('server',url);text('directory-status',t('connecting'));
+      storage.set('name',name);text('directory-status',t('connecting'));
     }
   }
   catch{notify(t('network'),'error');}
@@ -132,7 +132,7 @@ on('code','input',()=>$('code').setCustomValidity(''));
 async function directory(manual=false,more=false){
   if($('refresh').disabled||manual&&!client.gate.allow('request:directory'))return;
   $('refresh').disabled=true;
-  try{const next=more?page+1:0,result=await Coordinator.directory($('server').value.trim(),next);page=next;directoryData=more?[...directoryData,...result.rooms]:result.rooms;renderDirectory();show('load-more',result.more);text('directory-status',t('filePrivate'));}
+  try{const next=more?page+1:0,result=await Coordinator.directory(coordinatorUrl,next);page=next;directoryData=more?[...directoryData,...result.rooms]:result.rooms;renderDirectory();show('load-more',result.more);text('directory-status',t('filePrivate'));}
   catch{text('directory-status',t('network'));}
   finally{$('refresh').disabled=false;}
 }
@@ -142,17 +142,16 @@ async function recentRoom(){
   clearTimeout(recentTimer);show('recent-room',false);
   const code=storage.get('room');
   try{
-    const url=new URL($('server').value.trim()).href,resume=storage.get('ticket:'+url+':'+code);
+    const url=new URL(coordinatorUrl).href,resume=storage.get('ticket:'+url+':'+code);
     if(!code||!resume||client.room)return;
     const result=await Coordinator.query(url,'room_info',{code,resume});
-    if(client.room||code!==storage.get('room')||url!==new URL($('server').value.trim()).href)return;
+    if(client.room||code!==storage.get('room'))return;
     if(!result.available||result.expiresIn===0)return;
     text('recent-code',code);show('recent-room');
     if(result.expiresIn>0)recentTimer=setTimeout(()=>show('recent-room',false),result.expiresIn*1000);
   }catch{}
 }
 on('rejoin','click',()=>connect(false,$('recent-code').textContent));
-on('server','change',recentRoom);
 on('refresh','click',()=>{directory(true);recentRoom();});on('load-more','click',()=>directory(true,true));
 client.on('joined',packet=>{clearTimeout(reconnectTimer);retryDelay=1000;closeDialog('reconnecting');clearRestore();state=null;roomCode=packet.room;history.replaceState(null,'',roomHash(roomCode));storage.set('room',roomCode);storage.set('ticket:'+client.url+':'+roomCode,packet.resume);closeDialog('pending');show('lobby',false);show('room');show('mic');show('deafen');show('people');show('recent-room',false);text('copy-code',roomCode);text('invite-code',roomCode);notify(t('connected'));});
 client.on('join_pending',()=>openDialog('pending'));

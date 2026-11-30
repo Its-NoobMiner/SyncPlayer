@@ -52,15 +52,9 @@ const report={date:new Date().toISOString().slice(0,10),passed:false,physical_ip
 try{
   await Promise.all([ready('http://127.0.0.1:9238/json/version'),ready('http://127.0.0.1:9239/json/version'),ready('http://127.0.0.1:4175')]);
   a=await page(9238);b=await page(9239);await a.size(390);await a.shot('01-iphone-lobby-fa');
-  const connectionMotion=await a.eval(`(()=>{
-    const settings=document.querySelector('.connection-settings');
-    settings.querySelector('summary').click();
-    const animated=settings.querySelector('.field').getAnimations().some(animation=>animation.animationName==='player-panel-in');
-    settings.open=false;
-    return animated;
-  })()`);
-  assert.equal(connectionMotion,true,'Opening server settings animates the address field');
-  report.checks.push('The lobby server settings animate when expanded');
+  assert.equal(await a.eval("document.getElementById('language').nextElementSibling?.href"),'https://github.com/Its-NoobMiner/SyncPlayer');
+  assert.equal(await a.eval("document.querySelector('.connection-settings,#server,.lobby-feature a')===null"),true);
+  report.checks.push('GitHub sits next to the language button; the lobby exposes no connection settings or duplicate GitHub link');
   const selection=await b.eval(`(()=>{
     document.addEventListener('contextmenu',event=>window.lastContextMenuCanceled=event.defaultPrevented);
     const name=document.getElementById('name');

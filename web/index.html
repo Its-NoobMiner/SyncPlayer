@@ -17,6 +17,9 @@
       <button id="deafen" class="icon-button voice-only" data-icon="headphones" data-label="deafen" aria-pressed="false" hidden></button>
       <button id="voice-unlock" class="icon-button" data-icon="volume" data-label="voiceUnlock" hidden></button>
       <button id="language" class="icon-button" data-icon="globe" data-label="language"></button>
+      <a id="github-link" class="icon-button" href="https://github.com/Its-NoobMiner/SyncPlayer" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.22 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.04.76 2.09v3.09c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+      </a>
       <button id="people" class="icon-button" data-icon="people" data-label="members" hidden><span id="request-dot" hidden></span></button>
     </div>
   </header>
@@ -28,7 +31,6 @@
           <p data-i="siteDescription"></p>
           <div class="lobby-feature-actions">
             <button id="lobby-download" type="button" class="button primary" aria-haspopup="dialog" data-i="siteDownload"></button>
-            <a class="button secondary" href="https://github.com/Its-NoobMiner/SyncPlayer/releases" data-i="siteReleases"></a>
           </div>
         </div>
         <img src="/lobby-player.jpg" alt="" width="1280" height="830">
@@ -40,7 +42,6 @@
           <div class="tabs" role="tablist" data-label="roomMode"><button id="mode-join" type="button" role="tab" aria-selected="true" aria-controls="join-fields" data-i="join"></button><button id="mode-create" type="button" role="tab" aria-selected="false" aria-controls="create-fields" data-i="create"></button></div>
           <div id="join-fields" role="tabpanel" aria-labelledby="mode-join"><label class="field"><span data-i="code"></span><input id="code" dir="ltr" spellcheck="false" maxlength="12" autocapitalize="characters" data-placeholder="codeHint"></label><button id="join" class="button primary wide" type="submit"><span data-icon="play"></span><span data-i="join"></span></button></div>
           <div id="create-fields" role="tabpanel" aria-labelledby="mode-create" hidden><label class="range-label" for="capacity"><span data-i="capacity"></span><output id="capacity-value">2</output></label><input id="capacity" class="wide" type="range" min="2" max="8" value="2" data-label="capacity"><label class="setting public-setting"><div><strong data-i="public"></strong><p data-i="publicHint"></p></div><input id="public" class="switch" type="checkbox"></label><button id="create" class="button primary wide" type="button"><span data-icon="plus"></span><span data-i="create"></span></button></div>
-          <details class="connection-settings"><summary><span data-icon="network"></span><span data-i="serverSettings"></span><span data-icon="chevron"></span></summary><label class="field"><span data-i="server"></span><input id="server" dir="ltr" type="url" spellcheck="false" inputmode="url" required></label></details>
         </form>
       </section>
       <section class="card directory"><div class="section-heading"><h2><span data-i="publicRooms"></span><span id="room-count" class="badge">0</span></h2><button id="refresh" class="icon-button outlined" data-icon="sync" data-label="refresh"></button></div><section id="recent-room" class="invite" hidden><div><strong id="recent-code" dir="ltr"></strong><small data-i="rejoinHint"></small></div><button id="rejoin" class="button secondary" data-i="rejoin"></button></section><div id="rooms" class="room-list"></div><div id="directory-empty" class="empty"><span class="empty-icon" data-icon="people"></span><strong data-i="noRooms"></strong><p data-i="noRoomsHint"></p></div><button id="load-more" class="button quiet wide" data-i="moreRooms" hidden></button><p id="directory-status" class="muted status-line" role="status"></p></section>
