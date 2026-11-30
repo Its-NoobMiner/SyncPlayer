@@ -28,6 +28,18 @@ def patch(text):
         position = roots[0].start()
         downloads = roots[0][1] + 'location ^~ /downloads/ { try_files $uri =404; }\n'
         text = text[:position] + downloads + text[position:]
+    if 'location = /api/updates/v1 {' not in text:
+        roots = list(re.finditer(r'^([ \t]*)location[ \t]+/[ \t]*\{', text, re.M))
+        if len(roots) != 1:
+            raise ValueError('Expected one root location in the SyncPlayer web vhost')
+        position = roots[0].start()
+        indent = roots[0][1]
+        routes = (
+            'location = /api/updates/v1 { proxy_pass http://127.0.0.1:8770; }',
+            'location = /admin/updates { return 308 /admin/updates/; }',
+            'location ^~ /admin/updates/ { client_max_body_size 24k; proxy_pass http://127.0.0.1:8770; }',
+        )
+        text = text[:position] + ''.join(indent + route + '\n' for route in routes) + text[position:]
     return text
 
 

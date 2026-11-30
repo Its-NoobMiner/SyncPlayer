@@ -21,8 +21,8 @@ object VideoGeometry {
     // Manual zoom tops out at 3x. A Fill preset can exceed that for a very tall
     // source; allow a smooth pinch back down instead of jumping straight to 3x.
     fun pinchZoom(current:Float,factor:Float)=(current*factor).coerceIn(1f,max(3f,current))
-    fun normalizedBrightness(value:Int,maximum:Int)=(value.toFloat()/maximum.coerceAtLeast(1)).coerceIn(.05f,1f)
-    fun adjust(start:Float,drag:Float,height:Float,brightness:Boolean=false)=
-        (start-drag/height.coerceAtLeast(1f)).coerceIn(if(brightness).05f else 0f,1f)
+    fun normalizedBrightness(value:Int,maximum:Int)=(value.toFloat()/maximum.coerceAtLeast(1)).coerceIn(0f,1f)
+    fun adjust(start:Float,drag:Float,height:Float)=
+        (start-drag/height.coerceAtLeast(1f)).coerceIn(0f,1f)
     fun dragZone(x:Float,width:Float)=when {x<width*.4f->"brightness";x>width*.6f->"volume";else->""}
 }

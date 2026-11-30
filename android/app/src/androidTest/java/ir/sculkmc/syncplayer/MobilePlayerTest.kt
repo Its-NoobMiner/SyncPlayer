@@ -35,6 +35,51 @@ class MobilePlayerTest {
     private val instrumentation=InstrumentationRegistry.getInstrumentation()
     private val args=InstrumentationRegistry.getArguments()
     private val shots=JSONArray()
+    @Test fun soloPlaybackStaysPausedAfterHomeAndBrightnessReachesZero() {
+        var activity:MainActivity?=null
+        await("QA activity resumed") {main {activity=ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).filterIsInstance<MainActivity>().firstOrNull()};activity!=null}
+        val screen=activity!!
+        lateinit var model:PlayerModel
+        var priorBrightness=-1f
+        main {
+            model=ViewModelProvider(screen)[PlayerModel::class.java]
+            priorBrightness=screen.window.attributes.screenBrightness
+            screen.setContent {SyncTheme {androidx.compose.material3.Surface {MobilePlayer(model,true,{}, {}, {}, {}, {})}}}
+            model.connect(args.getString("lobby")!!,"Android lifecycle QA","",true,2,false)
+        }
+        fun playing():Boolean { var value=false;main {value=model.player.isPlaying};return value }
+        fun position():Long { var value=0L;main {value=model.player.currentPosition};return value }
+        fun brightness():Float { var value=0f;main {value=screen.window.attributes.screenBrightness};return value }
+        try {
+            await("Solo room ready") {model.state.value.canControl&&model.state.value.members.size==1}
+            main {model.direct(args.getString("source")!!,false)}
+            await("Media loaded") {model.state.value.loaded&&model.state.value.playable}
+            main {if(model.resumeOffer.value>0)model.chooseResume(false);assertTrue(model.togglePlay())}
+            await("Decoder playing") {playing()&&position()>900L}
+            var width=0
+            var height=0
+            main {width=screen.window.decorView.width;height=screen.window.decorView.height}
+            assertTrue(width>0&&height>0)
+            val x=(width*.15).toInt()
+            repeat(3) {
+                val command="input swipe $x ${(height*.15).toInt()} $x ${(height*.80).toInt()} 500"
+                android.os.ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(command)).use {it.readBytes()}
+            }
+            await("Minimum window brightness") {brightness()==0f}
+            assertTrue(instrumentation.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME))
+            await("Home pauses playback and restores window brightness") {model.state.value.playbackHeld&&!playing()&&brightness()==priorBrightness}
+            val stoppedAt=position()
+            Thread.sleep(1100)
+            assertEquals("Playback time remains fixed on Home",stoppedAt.toDouble(),position().toDouble(),200.0)
+            android.os.ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand("am start -n ${app.packageName}/ir.sculkmc.syncplayer.MainActivity")).use {it.readBytes()}
+            await("QA activity returned") {var resumed=false;main {resumed=ActivityLifecycleMonitorRegistry.getInstance().getLifecycleStageOf(screen)==Stage.RESUMED};resumed}
+            assertTrue(model.state.value.playbackHeld)
+            assertFalse(playing())
+            await("Minimum brightness restored within the player") {brightness()==0f}
+            main {assertTrue(model.togglePlay())}
+            await("Play resumes from the previous position") {playing()&&position()>stoppedAt+150}
+        } finally {main {model.leave()}}
+    }
     @Test fun fullscreenChromeStaysHiddenAfterDisposalAndPlaybackUpdates() {
         var activity:MainActivity?=null
         await("QA activity resumed") {main {activity=ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).filterIsInstance<MainActivity>().firstOrNull()};activity!=null}
@@ -213,10 +258,13 @@ class MobilePlayerTest {
             main {guest.setForeground(false)}
             Thread.sleep(550)
             main {host.togglePlay()}
-            await("Background guest stays ready and plays"){host.state.value.playable&&guest.state.value.playing}
+            await("Background guest stays ready without playing"){host.state.value.playable&&host.state.value.playing&&guest.state.value.playbackHeld&&!guest.state.value.playing}
             Thread.sleep(1000)
             main {guest.setForeground(true)}
             assertTrue(guest.state.value.playable)
+            assertFalse(guest.state.value.playing)
+            main {assertTrue(guest.togglePlay())}
+            await("Guest explicitly rejoins playback"){guest.state.value.playing}
             main {host.togglePlay()}
             await("Both clients pause on command"){!host.state.value.playing&&!guest.state.value.playing}
             fun openPlaybackMenu() {
@@ -477,7 +525,7 @@ class MobilePlayerTest {
                 assertEquals(systemVolume,audio.getStreamVolume(AudioManager.STREAM_MUSIC))
                 shot("$language-volume")
                 compose.onNodeWithTag("playerSurface").performTouchInput {swipe(Offset(width*.12f,height*.55f),Offset(width*.12f,height*.25f),500)}
-                assertTrue(hostActivity.window.attributes.screenBrightness>=.05f)
+                assertTrue(hostActivity.window.attributes.screenBrightness in 0f..1f)
                 assertEquals(brightnessMode,Settings.System.getInt(app.contentResolver,Settings.System.SCREEN_BRIGHTNESS_MODE))
                 // Adaptive brightness may change its own level while we test.
                 if(brightnessMode==0)assertEquals(systemBrightness,Settings.System.getInt(app.contentResolver,Settings.System.SCREEN_BRIGHTNESS))
@@ -493,7 +541,8 @@ class MobilePlayerTest {
                     android.os.ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand("am start -n ${app.packageName}/ir.sculkmc.syncplayer.MainActivity")).use {it.readBytes()}
                     await("QA app resumes"){var resumed=false;main {resumed=ActivityLifecycleMonitorRegistry.getInstance().getLifecycleStageOf(hostActivity)==Stage.RESUMED};resumed}
                     compose.waitForIdle()
-                    assertTrue(hostActivity.window.attributes.screenBrightness>=.05f)
+                    assertTrue(hostActivity.window.attributes.screenBrightness in 0f..1f)
+                    main {assertTrue(host.togglePlay())}
                     if(compose.onAllNodesWithContentDescription(tr("player_rotate")).fetchSemanticsNodes().isEmpty()) {
                         compose.onNodeWithTag("playerSurface").performTouchInput {click()};compose.waitForIdle()
                     }
@@ -567,7 +616,7 @@ class MobilePlayerTest {
             }
             assertTrue("Local controls never create cooldown notices",host.notices.value.all {it.id==noticeId})
             assertTrue(host.voice.muted&&guest.voice.muted)
-            File(app.filesDir,"qa-mobile-player.json").writeText(JSONObject().put("passed",true).put("physical_device",true).put("two_client_play_pause_seek",true).put("playing_fullscreen_rotation_exit_both_languages",true).put("no_horizontal_or_vertical_shift_after_exit",true).put("playing_timeline_drag_and_double_tap",true).put("quick_single_tap_reveals_controls",true).put("background_guest_keeps_playing",true).put("more_menu_survives_autohide",true).put("external_subtitle_after_pause",true).put("drag_subtitle_and_persist",true).put("local_controls_unlimited",true).put("server_requests_rate_limited",true).put("continuous_input_exempt",true).put("spectator_seek_blocked",true).put("one_control_row",true).put("movie_volume_only",true).put("window_brightness_only",true).put("rotation_lock_respected",true).put("pinch_and_fill",true).put("mute_restores_volume",true).put("microphone_opened",false).put("screenshots",shots).toString())
+            File(app.filesDir,"qa-mobile-player.json").writeText(JSONObject().put("passed",true).put("physical_device",true).put("two_client_play_pause_seek",true).put("playing_fullscreen_rotation_exit_both_languages",true).put("no_horizontal_or_vertical_shift_after_exit",true).put("playing_timeline_drag_and_double_tap",true).put("quick_single_tap_reveals_controls",true).put("background_guest_pauses_and_can_rejoin",true).put("more_menu_survives_autohide",true).put("external_subtitle_after_pause",true).put("drag_subtitle_and_persist",true).put("local_controls_unlimited",true).put("server_requests_rate_limited",true).put("continuous_input_exempt",true).put("spectator_seek_blocked",true).put("one_control_row",true).put("movie_volume_only",true).put("window_brightness_only",true).put("rotation_lock_respected",true).put("pinch_and_fill",true).put("mute_restores_volume",true).put("microphone_opened",false).put("screenshots",shots).toString())
         }finally {File(app.filesDir,"qa-hold-background").delete();main {guestView.player=null;(guestView.parent as? ViewGroup)?.removeView(guestView);host.leave();guest.leave();store.clear()}}
     }
 }

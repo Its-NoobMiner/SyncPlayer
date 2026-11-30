@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.11.1 · Android maintenance
+
+- Fullscreen brightness can reach the phone's lowest supported brightness without changing system preferences.
+- Playback pauses when the app goes into the background. Press Play after returning to resume. In a shared room, other viewers keep playing.
+- Added an isolated Next.js and TypeScript preview for the site and release studio, with per-platform drafts, bilingual alert previews, publish and withdrawal, and activity history.
+
+### فارسی
+
+- تنظیم نور در حالت تمام‌صفحه تا پایین‌ترین حد گوشی می‌رسد و به تنظیمات عمومی دستگاه دست نمی‌زند.
+- با رفتن به برنامه‌ای دیگر پخش مکث می‌کند. پس از بازگشت با Play ادامه بدهید. در اتاق مشترک، پخش بقیه ادامه دارد.
+- پیش‌نمایش جداگانهٔ سایت و پنل مدیریت با Next.js و TypeScript اضافه شد. پنل پیش‌نویس هر پلتفرم، پیش‌نمایش اعلان فارسی و انگلیسی، انتشار آزمایشی و تاریخچه را دارد.
+
+
+## 1.11.0
+
+- Added manual update checks in Settings and startup notifications on Windows, Android and web.
+- Windows and Android verify downloads with SHA-256 before installation. Optional updates can be snoozed, and administrators can set a minimum supported version.
+- Introduced a single-administrator release dashboard for Windows, Android and web, with per-platform drafts, bilingual notes and official GitHub or website downloads.
+
+### فارسی
+
+- بررسی دستی به‌روزرسانی از تنظیمات و اعلان هنگام شروع برنامه در ویندوز، اندروید و وب اضافه شد.
+- ویندوز و اندروید فایل دانلودشده را با SHA-256 بررسی می‌کنند. برای آپدیت اختیاری یادآوری و برای آپدیت اجباری حداقل نسخهٔ قابل‌پشتیبانی در دسترس است.
+- پنل مدیر برای هر پلتفرم پیش‌نویس، یادداشت فارسی و انگلیسی و لینک دانلود GitHub یا سایت رسمی دارد.
+
+
 ## 1.10.9
 
 - Updated desktop connection, room list and player/settings transitions.

@@ -192,6 +192,9 @@ private fun fa(value:Any)=if(Strings.language=="fa")value.toString().map {if(it 
                     Box(if(full)Modifier.weight(1f).fillMaxWidth() else Modifier.fillMaxWidth().weight(1f,fill=false)) {
                         if(state.mode=="youtube")Box(Modifier.fillMaxWidth().aspectRatio(16f/9)){
                             YoutubeView(model)
+                            if(state.loaded&&state.playbackHeld)Button(onClick={model.togglePlay()},modifier=Modifier.align(Alignment.Center)) {
+                                Text(tr("play_pause_d42bcb"))
+                            }
                             IconButton(onClick={openMediaMenu(androidx.compose.ui.geometry.Offset.Zero)},modifier=Modifier.align(Alignment.TopStart)){Icon(Icons.Default.FolderOpen,tr("player_open_media"))}
                         }
                         else MobilePlayer(model,full,{full=it},{captions=true},openSubtitle,::openMediaMenu,voiceActions,Modifier.fillMaxWidth(),
@@ -279,7 +282,9 @@ private fun fa(value:Any)=if(Strings.language=="fa")value.toString().map {if(it 
             confirmButton={TextButton(onClick={sourceChoice=null;open(true)}){Text(tr("movie_source_personal"))}},
             dismissButton={TextButton(onClick={sourceChoice=null;open(false)}){Text(tr("movie_source_shared"))}})
     }
-    if(settings)ModalBottomSheet(onDismissRequest={settings=false}){VoiceSettings(model)}
+    UpdateExperience(settings) { updateSettings ->
+        if(settings)ModalBottomSheet(onDismissRequest={settings=false}){VoiceSettings(model,updateSettings)}
+    }
     member?.let {person->
         var gain by remember(person.id){mutableFloatStateOf(100f)}
         AlertDialog(modifier=Modifier.panelEntrance(),onDismissRequest={member=null},title={Text(person.name)},text={Column {
@@ -503,7 +508,7 @@ private class OverlayPresentation(val item:OverlayEntry) {
     }
 }
 
-@Composable private fun VoiceSettings(model:PlayerModel) {
+@Composable private fun VoiceSettings(model:PlayerModel, updateSettings:@Composable () -> Unit) {
     val state by model.state.collectAsState()
     var expanded by remember {mutableStateOf(false)}
     var selected by remember {mutableStateOf(tr("system_default_b04592"))}
@@ -527,6 +532,7 @@ private class OverlayPresentation(val item:OverlayEntry) {
                 }
             }
         }
+        updateSettings()
     }
 }
 

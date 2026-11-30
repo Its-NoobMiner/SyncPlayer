@@ -47,6 +47,7 @@ assert apk is not None, 'Build the signed Android release first'
 android_report=json.loads((root/'qa/android-release.json').read_text(encoding='utf-8'))
 client_downloads={
     'windows': (dist/WINDOWS_PORTABLE, __version__),
+    'windows_installer': (dist/WINDOWS_SETUP, __version__),
     'android': (apk, android_report['version']),
 }
 published_checksums=dict(line.split("  ",1)[::-1] for line in (root.parent/'SHA256SUMS.txt').read_text(encoding='ascii').splitlines()) if server_only else {}
@@ -66,7 +67,7 @@ for platform,(artifact,version) in client_downloads.items():
     release_manifest[platform]=dict(file=artifact.name,version=version,sha256=digest)
 (downloads/'releases.json').write_text(json.dumps(release_manifest,indent=2)+'\n',encoding='utf-8')
 with zipfile.ZipFile(dist / "SyncPlayer-Ubuntu-Server.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-    paths = [root / "syncplayer" / name for name in ("__init__.py", "server.py", "protocol.py", "voice_rtc.py", "room_store.py", "room_lobby.py")]
+    paths = [root / "syncplayer" / name for name in ("__init__.py", "server.py", "protocol.py", "voice_rtc.py", "room_store.py", "room_lobby.py", "update_policy.py", "update_service.py")]
     voice_images=set()
     voice_lock=root/'deploy/voice/images.lock.json'
     if voice_lock.exists():

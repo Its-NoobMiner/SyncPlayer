@@ -18,7 +18,8 @@ class VideoGeometryTest {
     @Test fun gestureBoundsAndPhysicalSides() {
         assertEquals(1f,VideoGeometry.adjust(.5f,-900f,400f),0f)
         assertEquals(0f,VideoGeometry.adjust(.5f,900f,400f),0f)
-        assertEquals(.05f,VideoGeometry.adjust(.5f,900f,400f,true),0f)
+        assertEquals(.01f,VideoGeometry.adjust(.5f,196f,400f),.0001f)
+        assertEquals(0f,VideoGeometry.normalizedBrightness(0,255),0f)
         assertEquals("brightness",VideoGeometry.dragZone(10f,400f))
         assertEquals("volume",VideoGeometry.dragZone(390f,400f))
         assertEquals("",VideoGeometry.dragZone(200f,400f))

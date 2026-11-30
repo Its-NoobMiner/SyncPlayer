@@ -28,7 +28,7 @@ class PlayerWindowSession(private val activity:Activity) {
     fun rotate() {
         activity.requestedOrientation=if(activity.resources.configuration.orientation==Configuration.ORIENTATION_LANDSCAPE)ActivityInfo.SCREEN_ORIENTATION_PORTRAIT else ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
     }
-    fun setBrightness(value:Float){brightness=value.coerceIn(.05f,1f);resumeBrightness()}
+    fun setBrightness(value:Float){brightness=value.coerceIn(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_OFF,1f);resumeBrightness()}
     fun pauseBrightness(){activity.window.attributes=activity.window.attributes.apply {screenBrightness=priorBrightness}}
     fun resumeBrightness(){activity.window.attributes=activity.window.attributes.apply {screenBrightness=brightness}}
     fun close() {

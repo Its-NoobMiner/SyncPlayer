@@ -169,7 +169,7 @@ private class GestureMemory {var pinchBase=1f}
                         else dragStart=if(kind=="volume")if(state.movieMuted)0f else state.volume else windowSession?.brightness?:.5f
                     },
                     drag={kind,dy,height->
-                        val value=VideoGeometry.adjust(dragStart,dy,height,kind=="brightness")
+                        val value=VideoGeometry.adjust(dragStart,dy,height)
                         if(kind=="volume")model.setVolume(value) else windowSession?.setBrightness(value)
                         feedback(kind,value)
                     },zoom={factor->if(factor.isFinite()&&factor>0){zoom=VideoGeometry.pinchZoom(gestureMemory.pinchBase,factor);filled=false;interacting=true;feedback("zoom",zoom)}},
@@ -282,7 +282,8 @@ private class GestureMemory {var pinchBase=1f}
                         AudioTracks(model,tracks=="audio"){tracks=""}
                     }
                     PlayerAction("back",tr("back_10_seconds_b07313"),allowed){model.control("seek",(s.position-10).coerceAtLeast(0.0))}
-                    PlayerAction(if(s.playing||s.autoResume)"pause" else "play",tr("play_pause_d42bcb"),allowed,true){model.togglePlay()}
+                    val playEnabled=s.loaded&&(s.canControl||s.playbackHeld)
+                    PlayerAction(if(!s.playbackHeld&&(s.playing||s.autoResume))"pause" else "play",tr("play_pause_d42bcb"),playEnabled,true){model.togglePlay()}
                     PlayerAction("forward",tr("forward_10_seconds_26551d"),allowed){model.control("seek",(s.position+10).coerceAtMost(s.duration))}
                     Box {
                         PlayerAction("volume",tr("player_volume"),slashed=s.movieMuted||s.volume==0f){volume=!volume}

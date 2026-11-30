@@ -2518,5 +2518,77 @@
   "web.caption_shadow": {
     "fa": "سایهٔ زیرنویس",
     "en": "Subtitle shadow"
+  },
+  "updates_title": {
+    "fa": "به‌روزرسانی برنامه",
+    "en": "Software updates"
+  },
+  "updates_current": {
+    "fa": "نسخهٔ فعلی",
+    "en": "Current version"
+  },
+  "updates_auto": {
+    "fa": "اعلان خودکار آپدیت‌های اختیاری",
+    "en": "Notify me about optional updates automatically"
+  },
+  "updates_check": {
+    "fa": "بررسی به‌روزرسانی",
+    "en": "Check for updates"
+  },
+  "updates_checking": {
+    "fa": "در حال بررسی به‌روزرسانی…",
+    "en": "Checking for updates…"
+  },
+  "updates_required": {
+    "fa": "به‌روزرسانی لازم است",
+    "en": "Update required"
+  },
+  "updates_available": {
+    "fa": "نسخهٔ جدید آماده است",
+    "en": "A new version is available"
+  },
+  "updates_security": {
+    "fa": "به‌روزرسانی امنیتی",
+    "en": "Security update"
+  },
+  "updates_later": {
+    "fa": "فردا یادآوری کن",
+    "en": "Remind me tomorrow"
+  },
+  "updates_exit": {
+    "fa": "خروج از برنامه",
+    "en": "Exit the app"
+  },
+  "updates_current_ok": {
+    "fa": "آخرین نسخه را داری.",
+    "en": "You’re up to date."
+  },
+  "updates_failed": {
+    "fa": "به‌روزرسانی انجام نشد. دوباره امتحان کن.",
+    "en": "The update could not be completed. Try again."
+  },
+  "updates_download": {
+    "fa": "دانلود به‌روزرسانی",
+    "en": "Download update"
+  },
+  "updates_downloading": {
+    "fa": "در حال دانلود و بررسی فایل…",
+    "en": "Downloading and verifying the file…"
+  },
+  "updates_downloaded": {
+    "fa": "دانلود تأیید شد. فایل را از پوشهٔ دانلود اجرا کن.",
+    "en": "Download verified. Open the file from the download folder to continue."
+  },
+  "updates_install_ready": {
+    "fa": "فایل تأیید شد و آمادهٔ نصب است.",
+    "en": "The package was verified and is ready to install."
+  },
+  "updates_install": {
+    "fa": "نصب به‌روزرسانی",
+    "en": "Install update"
+  },
+  "updates_reload": {
+    "fa": "بارگیری نسخهٔ جدید",
+    "en": "Reload to update"
   }
 }

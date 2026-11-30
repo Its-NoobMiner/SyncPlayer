@@ -38,6 +38,7 @@ from .player import Player
 from .protocol import ClockSync, State, stream_url, same_movie
 from .playback import SmoothPlayback
 from .diagnostics import Trace, log_path
+from .desktop_updates import DesktopUpdates
 from .lan import LocalHost, lan_url
 from .webrtc_voice import WebRtcVoice
 from .ui_theme import apply_theme, TimeHint
@@ -69,6 +70,7 @@ class Controller(QObject):
         if not window.title(): window.setTitle("Sync Player")
         window.setIcon(QIcon(str(ROOT / "assets" / "icon.ico")))
         self.settings = settings if settings is not None else QSettings("SyncPlayer", "SyncPlayer")
+        self.updates = DesktopUpdates(self.settings, window)
         set_language(self.settings.value('ui/language',i18n.language));install_dialog_language()
         self.tickets=Tickets(self.settings);self.notification=Notification(window);self.admission=Notification(window);self.connection_notice=Notification(window,compact=True);self.notified_requests=set();self.admission_id="";self.pending_chat={}
         self.actions=ActionGuard(lambda:self.connection_notice.present(tr('action_cooldown'),buttons=[],title=tr('notice_info_title'),duration=6000))
@@ -516,7 +518,10 @@ class Controller(QObject):
         editors.append(subtitle_editor(previous_style));tabs.addTab(editors[0],tr('subtitles_0ee695'))
         playback=QWidget();playback_layout=QVBoxLayout(playback);playback_layout.setContentsMargins(0,0,0,0)
         playback_card=SettingsCard(tr('settings_playback'),'play',tr('settings_playback_hint') if not self.data['fileLoaded'] else '')
-        playback_layout.addWidget(playback_card);playback_layout.addStretch();tabs.addTab(playback,tr('settings_playback'))
+        playback_layout.addWidget(playback_card)
+        playback_layout.addWidget(self.updates.controls())
+        playback_layout.addStretch()
+        tabs.addTab(playback,tr('settings_playback'))
         for index,icon in enumerate(('audio','subtitles','play')):tabs.setTabIcon(index,QIcon(str(ROOT/'assets/icons'/f'{icon}.svg')))
         aspect=SettingsCombo();aspect.setObjectName('settingsAspect')
         ratios=[('Original','no'),('16:9','16:9'),('4:3','4:3'),('2.35:1','2.35:1')]
@@ -1897,6 +1902,8 @@ def main():
                           status="Waiting for everyone to be ready")
     window.show()
     app.aboutToQuit.connect(controller.close)
+    if not any((args.screenshot, args.verify_room, args.verify_lan, args.verify_youtube, args.verify_stream, args.verify_media)):
+        QTimer.singleShot(1200, controller.updates.check)
     if args.verify_room or args.verify_lan:
         started = time.monotonic()
         room_timer = QTimer()

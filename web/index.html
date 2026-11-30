@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0c1018"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="syncplayer-version" content="development">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sync Player">
   <title>Sync Player</title><link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon.png"><link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/src/app.css">
@@ -99,6 +100,7 @@
     <label class="setting"><span data-i="captionBackground"></span><input id="caption-background" type="checkbox" class="switch" checked></label></section><section class="setting-card"><h3><span data-icon="microphone"></span><span data-i="voiceSettings"></span></h3><p class="muted hint" data-i="micHint"></p><label class="field"><span data-i="microphone"></span><select id="voice-input"></select></label><label class="field"><span data-i="output"></span><select id="voice-output"></select></label><button id="voice-audio-unlock" class="button secondary wide" data-i="voiceUnlock"></button></section><p class="muted hint" data-i="browserHint"></p></dialog>
   <dialog id="member" class="sheet"><div class="sheet-handle"></div><div class="section-heading"><h2 id="member-name"></h2><button class="icon-button" data-close="member" data-icon="close" data-label="close"></button></div><label class="range-label" for="member-volume"><span data-i="memberVolume"></span></label><input id="member-volume" type="range" min="0" max="100" value="100" class="wide"><form id="permissions"><label class="setting"><span data-i="canControl"></span><input id="can-control" type="checkbox" class="switch"></label><label class="setting"><span data-i="canSpeak"></span><input id="can-speak" type="checkbox" class="switch"></label><button class="button primary wide" data-i="save"></button></form></dialog>
   <dialog id="pending" class="sheet"><div class="empty"><span class="spinner"></span><h2 data-i="pending"></h2><p data-i="pendingHint"></p><button id="cancel-join" class="button secondary" data-i="cancel"></button></div></dialog>
+  <dialog id="software-update" class="sheet"><div class="sheet-handle"></div><h2 id="software-update-title"></h2><p id="software-update-notes" class="muted" style="white-space:pre-wrap"></p><button id="software-update-reload" class="button primary wide" data-i="updates_reload"></button><button id="software-update-later" class="button secondary wide" data-i="updates_later"></button></dialog>
   <div id="toasts" class="toasts" aria-live="polite" aria-relevant="additions"></div>
   <script src="/vendor/VoicePolicy.js"></script><script src="/vendor/livekit-client.js"></script><script type="module" src="/src/app.js"></script>
 <dialog id="resume-movie"><h2 data-i="resume_saved_position"></h2><p id="resume-time"></p><button id="resume-accept" data-i="resume_watching_e836ee"></button><button id="resume-start" data-i="restart_movie"></button></dialog>

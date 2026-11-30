@@ -35,7 +35,7 @@ data class UiState(
     val connected:Boolean=false,val connecting:Boolean=false,val pendingRoom:String="",val room:String="",val id:String="",val owner:Boolean=false,val canControl:Boolean=false,val canSpeak:Boolean=false,
     val members:List<Member> =emptyList(),val chat:List<Chat> =emptyList(),val error:String="",val errorCode:String="",val status:String="Ready",
     val videoAspect:Float=16f/9,val mode:String="local",val fileName:String="",val loaded:Boolean=false,val playing:Boolean=false,val playable:Boolean=false,
-    val autoResume:Boolean=false,val movieMuted:Boolean=false,val position:Double=0.0,val duration:Double=0.0,val drift:Double=0.0,val rtt:Double=0.0,val hybrid:Boolean=false,val roomLink:String="",val roomHasMovie:Boolean=false,
+    val autoResume:Boolean=false,val playbackHeld:Boolean=false,val movieMuted:Boolean=false,val position:Double=0.0,val duration:Double=0.0,val drift:Double=0.0,val rtt:Double=0.0,val hybrid:Boolean=false,val roomLink:String="",val roomHasMovie:Boolean=false,
     val deafened:Boolean=false,val micMuted:Boolean=true,val voiceReady:Boolean=false,val noise:Boolean=true,val volume:Float=.8f,
     val pendingSeek:Double?=null,
     val youtubeId:String="",val audioTracks:List<TrackChoice> =emptyList(),val subtitles:List<TrackChoice> =emptyList())
@@ -357,7 +357,17 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
         }
         return true
     }
-    fun togglePlay()=control(if(state.value.playing||state.value.autoResume)"pause" else "play")
+    fun togglePlay():Boolean {
+        val current=state.value
+        if(!current.playbackHeld)return control(if(current.playing||current.autoResume)"pause" else "play")
+        if(!foreground||!current.connected||!current.loaded)return false
+        val roomPlaying=timeline.lastOrNull {it.at<=monotonic()+clock.offset}?.playing==true
+        if(!roomPlaying&&current.canControl&&!control("play"))return false
+        lastTarget=null
+        youtube.realign()
+        state.update {it.copy(playbackHeld=false)}
+        return true
+    }
     fun chat(text:String){
         val value=text.trim().take(500)
         if(value.isEmpty()||state.value.chatSending||!state.value.connected)return
@@ -425,7 +435,20 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
         serviceMicrophone=null
         getApplication<Application>().stopService(Intent(getApplication(),VoiceService::class.java))
     }
-    fun setForeground(value:Boolean){foreground=value;if(!value)savePosition()}
+    fun setForeground(value:Boolean) {
+        foreground=value
+        if(value)return
+        val current=state.value
+        player.pause()
+        if(current.mode=="youtube")youtubeCommand(json("pause"))
+        savePosition()
+        if(!current.connected)return
+        state.update {it.copy(playbackHeld=true,playing=false)}
+        if(current.canControl&&current.members.singleOrNull()?.id==current.id&&
+            (current.autoResume||timeline.lastOrNull()?.playing==true)) {
+            send(json("control").put("id",UUID.randomUUID().toString()).put("action","pause").put("position",current.position))
+        }
+    }
     fun error(value:String){
         if(value.isNotEmpty()&&!state.value.connected){joinJob?.cancel();socket?.close(1000,"")}
         state.update {it.copy(error=value,errorCode="",joining=if(value.isEmpty())it.joining else false,connecting=if(value.isEmpty())it.connecting else false,pendingRoom=if(value.isEmpty())it.pendingRoom else "",chatSending=false)}
@@ -509,7 +532,7 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
                 val duration=event.optDouble("duration",0.0)
                 if(duration>0&&!state.value.loaded){state.update {it.copy(loaded=true,duration=duration)};send(json("media").put("media",json("unused").removeType().put("source","youtube").put("videoId",state.value.youtubeId).put("duration",duration)))}
                 val intents=event.optJSONArray("intents")?:JSONArray()
-                for(i in 0 until minOf(3,intents.length()))if(state.value.canControl&&state.value.playable){val intent=intents.getJSONObject(i);youtube.provisional(timeline.lastOrNull()?.revision?:-1,monotonic());control(intent.getString("action"),intent.optDouble("position",0.0))}
+                for(i in 0 until minOf(3,intents.length()))if(foreground&&!state.value.playbackHeld&&state.value.canControl&&state.value.playable){val intent=intents.getJSONObject(i);youtube.provisional(timeline.lastOrNull()?.revision?:-1,monotonic());control(intent.getString("action"),intent.optDouble("position",0.0))}
             }
         }
     }
@@ -517,16 +540,18 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
         if(!state.value.connected)return
         val now=monotonic();val s=state.value;val serverNow=now+clock.offset
         val target=timeline.lastOrNull {it.at<=serverNow}
+        val held=!foreground||s.playbackHeld
         var ready=false
         if(s.mode=="youtube") {
             if(!s.loaded&&s.youtubeId.isNotEmpty()&&now-lastYoutubeLoad>1){lastYoutubeLoad=now;youtubeReady()}
-            if(target!=null&&s.loaded&&clock.ready)youtube.decisions(target,serverNow,s.duration,s.playable,now).forEach {youtubeCommand(it)}
-            state.update {it.copy(position=youtube.actual(now),playing=target?.playing==true&&s.playable,rtt=clock.rtt*1000,drift=if(target==null)0.0 else (target.positionAt(serverNow,s.duration)-youtube.actual(now))*1000)}
+            if(held)youtubeCommand(json("pause"))
+            else if(target!=null&&s.loaded&&clock.ready)youtube.decisions(target,serverNow,s.duration,s.playable,now).forEach {youtubeCommand(it)}
+            state.update {it.copy(position=youtube.actual(now),playing=!held&&target?.playing==true&&s.playable,rtt=clock.rtt*1000,drift=if(held||target==null)0.0 else (target.positionAt(serverNow,s.duration)-youtube.actual(now))*1000)}
             ready=s.loaded&&clock.ready
         }else if(target!=null&&sourceReady&&identity!=null&&clock.ready&&published) {
             val position=target.positionAt(serverNow,s.duration)
             val previous=lastTarget
-            if(previous==null||previous.revision!=target.revision) {
+            if(!held&&(previous==null||previous.revision!=target.revision)) {
                 val jump=previous==null||(previous.playing==target.playing&&abs(target.position-previous.positionAt(target.at,s.duration))>.005)
                 if(jump&&abs(position-player.currentPosition/1000.0)>.1)player.seekTo((position*1000).toLong())
                 lastTarget=target
@@ -535,7 +560,7 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
             loadControl.manualPause=manualPause;loadControl.preparing=!aligned
             val buffer=player.bufferedPosition-player.currentPosition
             ready=aligned&&published&&(s.mode=="local"||manualPause||target.playing&&s.playable||buffer>=2900||player.bufferedPercentage==100)
-            val playing=target.playing&&s.playable
+            val playing=!held&&target.playing&&s.playable
             if(player.playWhenReady!=playing)player.playWhenReady=playing
             state.update {it.copy(position=player.currentPosition/1000.0,playing=playing,rtt=clock.rtt*1000,drift=(position-player.currentPosition/1000.0)*1000)}
         }
@@ -546,7 +571,7 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
                 abs(actual-target.positionAt(serverNow,s.duration))<=.45&&(seekAcknowledged||abs(actual-s.pendingSeek)<=.45)
             if(settled||now>=seekDeadline&&!seekAcknowledged||!s.loaded||mediaFailed)state.update {it.copy(pendingSeek=null)}
         }
-        if(resumeTarget>0&&ready&&s.playable&&control("seek",resumeTarget/1000.0,true))resumeTarget=0
+        if(!held&&resumeTarget>0&&ready&&s.playable&&control("seek",resumeTarget/1000.0,true))resumeTarget=0
         if(now-lastSave>=5){lastSave=now;savePosition()}
         if(ready!=lastReady||now-lastStatus>1) {
             val status=json("status").put("ready",ready).put("rtt",clock.rtt)
