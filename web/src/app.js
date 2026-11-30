@@ -74,7 +74,7 @@ function closeDialog(id){$(id).close();}
 for(const el of document.querySelectorAll('[data-close]'))el.addEventListener('click',()=>closeDialog(el.dataset.close));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){if(d.id==='software-update')laterUpdate();else d.close();}}});
 let appsStatus='appsLoading';
-on('apps-open','click',async()=>{
+async function openDownloads(){
   openDialog('apps-dialog');
   show('apps-links',false);show('apps-status');text('apps-status',t(appsStatus='appsLoading'));
   try{
@@ -89,7 +89,9 @@ on('apps-open','click',async()=>{
     }
     show('apps-status',false);show('apps-links');
   }catch{text('apps-status',t(appsStatus='appsUnavailable'));}
-});
+}
+on('apps-open','click',openDownloads);
+on('lobby-download','click',openDownloads);
 on('drawer-open','click',()=>openDialog('drawer'));
 on('language','click',()=>{language=language==='fa'?'en':'fa';translate();});
 $('server').value=storage.get('server')||(location.hostname==='127.0.0.1'||location.hostname==='localhost'?'ws://127.0.0.1:8765':`wss://${location.host}/ws`);

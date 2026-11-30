@@ -2590,5 +2590,21 @@
   "updates_reload": {
     "fa": "بارگیری نسخهٔ جدید",
     "en": "Reload to update"
+  },
+  "web.siteHeadline": {
+    "fa": "با هم فیلم ببینید، هم‌زمان.",
+    "en": "Watch together. Stay in sync."
+  },
+  "web.siteDescription": {
+    "fa": "اتاق بسازید و با دوستانتان روی وب، ویندوز و اندروید فیلم ببینید.",
+    "en": "Create a room and watch with friends on the web, Windows and Android."
+  },
+  "web.siteDownload": {
+    "fa": "دانلود برنامه",
+    "en": "Download the app"
+  },
+  "web.siteReleases": {
+    "fa": "نسخه‌ها در گیت‌هاب",
+    "en": "GitHub Releases"
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "syncplayer-mobile-web",
-  "version": "1.11.0-web.1",
+  "version": "1.11.1-web.1",
   "private": true,
   "type": "module",
   "scripts": {

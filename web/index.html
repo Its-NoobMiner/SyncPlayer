@@ -22,6 +22,17 @@
   </header>
   <main>
     <section id="lobby" class="lobby">
+      <section class="lobby-feature" aria-labelledby="lobby-feature-title">
+        <div class="lobby-feature-copy">
+          <h2 id="lobby-feature-title" data-i="siteHeadline"></h2>
+          <p data-i="siteDescription"></p>
+          <div class="lobby-feature-actions">
+            <button id="lobby-download" type="button" class="button primary" aria-haspopup="dialog" data-i="siteDownload"></button>
+            <a class="button secondary" href="https://github.com/Its-NoobMiner/SyncPlayer/releases" data-i="siteReleases"></a>
+          </div>
+        </div>
+        <img src="/lobby-player.jpg" alt="" width="1280" height="830">
+      </section>
       <section class="card welcome">
         <div class="card-heading"><span class="icon-tile" data-icon="play"></span><div><h1 data-i="welcome"></h1><p data-i="welcomeHint"></p></div></div>
         <form id="lobby-form">
@@ -66,8 +77,8 @@
       </div>
     </section>
   </main>
-  <footer><span>SYNC PLAYER</span><span>1.10.0 · WEB</span></footer>
-  <input id="file" type="file" hidden><input id="subtitle-file" type="file" accept=".srt,.vtt" hidden><dialog id="drawer" class="drawer"><div class="section-heading"><h2>Sync Player</h2><button class="icon-button" data-close="drawer" data-icon="close" data-label="close"></button></div><div class="drawer-group"><h3 data-i="settings"></h3><button id="settings-open" class="menu-item"><span data-icon="settings"></span><span data-i="settings"></span></button></div><small class="drawer-version">Sync Player · 1.10.0</small></dialog>
+  <footer><span>SYNC PLAYER</span><span dir="ltr">__SYNCPLAYER_WEB_VERSION__</span></footer>
+  <input id="file" type="file" hidden><input id="subtitle-file" type="file" accept=".srt,.vtt" hidden><dialog id="drawer" class="drawer"><div class="section-heading"><h2>Sync Player</h2><button class="icon-button" data-close="drawer" data-icon="close" data-label="close"></button></div><div class="drawer-group"><h3 data-i="settings"></h3><button id="settings-open" class="menu-item"><span data-icon="settings"></span><span data-i="settings"></span></button></div><small class="drawer-version" dir="ltr">Sync Player · __SYNCPLAYER_WEB_VERSION__</small></dialog>
   <dialog id="apps-dialog" class="apps-dialog" aria-labelledby="apps-title">
     <button type="button" class="icon-button apps-close" data-close="apps-dialog" data-icon="close" data-label="close" autofocus></button>
     <img class="apps-mascot" src="/download-mascot.png" alt="" loading="lazy">

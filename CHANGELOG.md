@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.11.1-web.1
+
+- The live lobby now introduces SyncPlayer with an in-product screenshot and direct links to native downloads and GitHub releases.
+- The live download menu offers Android 1.11.1. The footer displays the actual web build version.
+
+### فارسی
+
+- صفحهٔ اصلی وب‌پلیر با تصویر واقعی محصول و دسترسی مستقیم به دانلود و نسخه‌های گیت‌هاب به‌روز شد.
+- منوی دانلود نسخهٔ ۱.۱۱.۱ اندروید را ارائه می‌کند و پایین صفحه نسخهٔ واقعی وب نمایش داده می‌شود.
+
 ## 1.11.1 · Android maintenance
 
 - Fullscreen brightness can reach the phone's lowest supported brightness without changing system preferences.
