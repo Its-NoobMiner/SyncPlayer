@@ -1,38 +1,42 @@
-<p align="center"><img src="media/icon.png" width="80" alt="آیکن سینک پلیر"></p>
+<p align="center"><img src="media/syncplayer-cover.jpg" width="100%" alt="اتاق تماشا در سینک‌پلیر روی مرورگر رایانه و گوشی"></p>
 
-<h1 align="center">سینک پلیر</h1>
-
-<p align="center" dir="rtl"><strong>با دوستات فیلم ببین، هر جا که هستید.</strong></p>
-
+<h1 align="center">سینک‌پلیر</h1>
+<p align="center" dir="rtl">با دوستانتان در ویندوز، اندروید و مرورگر هم‌زمان فیلم ببینید.</p>
 <p align="center">
-  <a href="https://web.sync.sculkmc.ir/">باز کردن وب‌پلیر</a> ·
-  <a href="https://github.com/Its-NoobMiner/SyncPlayer/releases/latest">دانلود برنامه</a> ·
+  <a href="https://web.sync.sculkmc.ir/"><strong>باز کردن وب‌پلیر</strong></a> ·
+  <a href="CHANGELOG.md">تغییرات نسخه‌ها</a> ·
   <a href="README.md">English</a>
 </p>
 
-## دانلود سینک پلیر
+## دانلود
 
-| پلتفرم | دانلود |
+| پلتفرم | فایل |
 | --- | --- |
-| ویندوز ۶۴ بیتی | [نصب‌کننده](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.10.9/SyncPlayer-1.10.9-setup-x64.exe) · [نسخهٔ بدون نصب](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.10.9/SyncPlayer-1.10.9-portable-x64.exe) |
-| اندروید ۸ به بالا | [APK یونیورسال](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.10.9/SyncPlayer-1.10.9-r11016-universal.apk) |
+| ویندوز ۶۴ بیتی · ۱.۱۱.۰ | [نصب‌کننده](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.0/SyncPlayer-1.11.0-setup-x64.exe) · [نسخهٔ پرتابل](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.0/SyncPlayer-1.11.0-portable-x64.exe) |
+| اندروید ۸ به بالا · ۱.۱۱.۱ | [APK امضاشده](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.1/SyncPlayer-1.11.1-r11101-universal.apk) · [یادداشت انتشار و SHA‑256](https://github.com/Its-NoobMiner/SyncPlayer/releases/tag/v1.11.1) |
 | وب | [اجرا در مرورگر](https://web.sync.sculkmc.ir/) |
 
-[تغییرات نسخه به فارسی و انگلیسی](https://github.com/Its-NoobMiner/SyncPlayer/releases/tag/v1.10.9)
-
-## چطور کار می‌کند؟
+## شروع تماشا
 
 <div dir="rtl">
 
-یک اتاق بسازید و کدش را برای دوستانتان بفرستید. هر نفر می‌تواند فایل فیلم را از دستگاه خودش باز کند یا از لینک مستقیم استفاده کند. وقتی میزبان پخش را شروع می‌کند، مکث می‌کند یا جلو می‌زند، پخش برای اعضای اتاق هم هماهنگ می‌شود.
+1. در سینک‌پلیر اتاق بسازید و کدش را برای دوستانتان بفرستید.
+2. هر نفر فایل فیلم را روی دستگاه خودش باز کند یا از یک لینک مستقیم سازگار استفاده کند.
+3. وقتی میزبان پخش را شروع می‌کند، مکث می‌کند یا جلو می‌زند، بقیه هم همان زمان فیلم را می‌بینند.
 
-- همراه دوستانتان در اتاق خصوصی یا عمومی فیلم ببینید و حین پخش از گفت‌وگوی متنی یا صوتی استفاده کنید.
-- ترک صدا و زیرنویس را از منوی پلیر عوض کنید.
-- رنگ، دورخط و سایهٔ زیرنویس را تنظیم کنید. رابط برنامه و وب‌پلیر فارسی و انگلیسی دارد.
+در اتاق عمومی یا خصوصی می‌توانید گفت‌وگوی متنی یا صوتی داشته باشید. ترک صدا و زیرنویس از منوی پلیر قابل انتخاب است و رنگ، دورخط و سایهٔ زیرنویس را می‌توانید تنظیم کنید.
 
 </div>
 
-## پیش‌نمایش
+## تصاویر برنامه
 
-<p align="center"><img src="media/web-lobby.png" width="292" alt="صفحهٔ ساخت و ورود به اتاق در وب‌پلیر سینک پلیر"></p>
+<p align="center"><a href="media/web-player.jpg"><img src="media/web-player.jpg" width="100%" alt="وب‌پلیر سینک‌پلیر با تصویر فیلم، تایم‌لاین و گفت‌وگوی اتاق"></a></p>
+
+| نمایش روی گوشی | پیش‌نمایش پنل انتشار |
+| --- | --- |
+| <a href="media/web-mobile-fa.jpg"><img src="media/web-mobile-fa.jpg" width="235" alt="وب‌پلیر فارسی در مرورگر گوشی"></a> | <a href="media/release-studio.png"><img src="media/release-studio.png" width="575" alt="پنل آزمایشی انتشار با پیش‌نمایش اعلان فارسی"></a> |
+
+## توسعه و میزبانی
+
+[راهنمای توسعه](README.md#development) · [راهنمای نصب و میزبانی](docs/DEPLOYMENT.md) · [مشارکت در پروژه](CONTRIBUTING.md) · [مجوز GPL](LICENSE)
 

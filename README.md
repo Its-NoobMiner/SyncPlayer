@@ -1,49 +1,50 @@
-<p align="center"><img src="media/icon.png" width="100" alt="SyncPlayer icon"></p>
+<p align="center"><img src="media/syncplayer-cover.jpg" alt="SyncPlayer web player in a watch room on desktop and mobile, showing a mountain lake at dusk" width="100%"></p>
+
 <h1 align="center">SyncPlayer</h1>
-<p align="center"><strong>Your movie. Your device. One shared moment.</strong></p>
-<p align="center">A self-hostable, cross-platform watch-together player for locally owned media and supported direct video sources.</p>
+<p align="center">Watch movies together with synchronized playback on Windows, Android and the web.</p>
 <p align="center">
-  <a href="https://github.com/Its-NoobMiner/SyncPlayer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Its-NoobMiner/SyncPlayer?label=release&amp;color=7654d9"></a>
-  <a href="LICENSE"><img alt="GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-7654d9"></a>
-  <a href="https://github.com/Its-NoobMiner/SyncPlayer/actions/workflows/tests.yml"><img alt="Python tests" src="https://github.com/Its-NoobMiner/SyncPlayer/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://web.sync.sculkmc.ir/"><strong>Open web player</strong></a> ·
+  <a href="#download"><strong>Download</strong></a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="README.fa.md">فارسی</a>
 </p>
-<p align="center"><a href="https://web.sync.sculkmc.ir/">Open web player</a> &middot; <a href="https://github.com/Its-NoobMiner/SyncPlayer/releases">Download</a> &middot; <a href="#development">Build from source</a> &middot; <a href="README.fa.md">Persian (FA)</a></p>
+<p align="center">
+  <a href="https://github.com/Its-NoobMiner/SyncPlayer/releases"><img alt="GitHub releases" src="https://img.shields.io/github/v/release/Its-NoobMiner/SyncPlayer?include_prereleases&amp;label=release&amp;color=795cce"></a>
+  <a href="https://github.com/Its-NoobMiner/SyncPlayer/actions/workflows/tests.yml"><img alt="Python tests" src="https://github.com/Its-NoobMiner/SyncPlayer/actions/workflows/tests.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="GPL-3.0-or-later license" src="https://img.shields.io/badge/license-GPL--3.0--or--later-464e7a"></a>
+</p>
 
----
+## Download
 
-## Why SyncPlayer?
+| Platform | Files |
+| --- | --- |
+| Windows x64 · 1.11.0 | [Installer](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.0/SyncPlayer-1.11.0-setup-x64.exe) · [Portable](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.0/SyncPlayer-1.11.0-portable-x64.exe) |
+| Android 8+ · 1.11.1 | [Signed universal APK](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.1/SyncPlayer-1.11.1-r11101-universal.apk) · [Android release notes and SHA-256](https://github.com/Its-NoobMiner/SyncPlayer/releases/tag/v1.11.1) |
+| Web | [Open in your browser](https://web.sync.sculkmc.ir/) |
 
-Watching a movie with friends should not require uploading your personal media library to another service. SyncPlayer coordinates the playback of media that participants can access on their own devices. A host controls play, pause and seek; the coordinator distributes room state and clients work to stay synchronized. Direct video sources are also supported where the client can play them.
+## Start a watch room
 
-The project brings together a Python/Qt desktop player, a native Android app, a browser client and a self-hostable WebSocket coordinator. It focuses on cross-device interoperability, accessible bilingual interfaces and keeping room coordination separate from the media itself.
+1. Open SyncPlayer and create a room.
+2. Share the room code. Each viewer opens their own copy of the video or a supported direct source.
+3. Play, pause or seek from the host's player. Room members follow the same timeline.
 
-<p align="center"><img src="media/web-lobby.png" width="320" alt="SyncPlayer web player lobby, showing room creation and joining controls"></p>
+| Playback | Watch rooms | Controls |
+| --- | --- | --- |
+| Local files and supported direct links | Public and private rooms | Audio and subtitle track menus |
+| Synchronized play, pause and seek | Text chat and voice | Subtitle colors, outline and shadow |
+| Windows, Android and browser clients | Room codes and reconnect | Persian and English interfaces |
 
-## Get started
+## Gallery
 
-| Platform | Availability |
-| :--- | :--- |
-| Windows x64 | [Installer](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.10.9/SyncPlayer-1.10.9-setup-x64.exe) ? [Portable executable](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.10.9/SyncPlayer-1.10.9-portable-x64.exe) |
-| Android 8+ | [Universal APK](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.10.9/SyncPlayer-1.10.9-r11016-universal.apk) |
-| Browser | [Open SyncPlayer](https://web.sync.sculkmc.ir/) |
-| Self-hosting | [Coordinator setup and deployment notes](docs/DEPLOYMENT.md) |
+<p align="center"><a href="media/web-player.jpg"><img src="media/web-player.jpg" width="100%" alt="Desktop browser room with playback and chat side by side"></a></p>
 
-1. Open a supported client and create a room.
-2. Share the room code with your friends, then each participant opens the media they are authorized to access.
-3. The host can play, pause or seek; room members follow the synchronized state.
+| Web player · فارسی | Release studio preview |
+| --- | --- |
+| <a href="media/web-mobile-fa.jpg"><img src="media/web-mobile-fa.jpg" width="235" alt="Mobile browser playback controls in Persian"></a> | <a href="media/release-studio.png"><img src="media/release-studio.png" width="575" alt="Preview dashboard with platform controls, an update alert, and activity history"></a> |
+| Room playback and controls on a narrow screen. | Per-platform drafts and bilingual alerts. [Open the site preview](https://web.sync.sculkmc.ir/preview). |
 
-Use the checksums in the release assets to verify downloads. Install APKs and unsigned or unfamiliar executables only from sources you trust.
+The gallery shows the SyncPlayer interfaces with a demo room and original demo artwork.
 
-## Features
-
-| Playback | Rooms | Experience |
-| :--- | :--- | :--- |
-| Host-driven play, pause and seek | Private and public rooms | English and Persian UI |
-| Timing and drift correction | Join codes and reconnect support | Native Windows and Android clients |
-| Local media and supported direct URLs | Text chat and voice infrastructure | Browser-based player |
-| Audio tracks and subtitles | Self-hostable coordinator | Subtitle styling and fullscreen controls |
-
-Media support varies by platform, codecs, browser permissions and source availability. SyncPlayer does not grant access to restricted content, bypass DRM or provide a media catalog. Use only material you are entitled to watch.
 
 ## Architecture
 
@@ -68,6 +69,7 @@ The coordinator handles room membership, playback state and synchronization mess
 | [`assets/`](assets/) | Qt/QML UI, fonts, icons and client resources |
 | [`android/`](android/) | Kotlin/Compose Android application and tests |
 | [`web/`](web/) | Browser client, development/build scripts and tests |
+| [`site-preview/`](site-preview/) | Next.js site and isolated release studio preview |
 | [`deploy/`](deploy/) | Coordinator and optional voice deployment tooling |
 | [`scripts/`](scripts/) | Build, packaging and verification tools |
 | [`tests/`](tests/) | Python regression and integration tests |
