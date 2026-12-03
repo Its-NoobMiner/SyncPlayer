@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.1-web.3
+
+- Fixed the color of the GitHub icon beside the language button so the mark visibly renders.
+
+### فارسی
+
+- نمایش آیکون گیت‌هاب کنار دکمهٔ زبان اصلاح شد.
+
 ## 1.11.1-web.2
 
 - Moved the GitHub link beside the language button and removed connection settings from the web interface.

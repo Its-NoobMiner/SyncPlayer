@@ -53,6 +53,7 @@ try{
   await Promise.all([ready('http://127.0.0.1:9238/json/version'),ready('http://127.0.0.1:9239/json/version'),ready('http://127.0.0.1:4175')]);
   a=await page(9238);b=await page(9239);await a.size(390);await a.shot('01-iphone-lobby-fa');
   assert.equal(await a.eval("document.getElementById('language').nextElementSibling?.href"),'https://github.com/Its-NoobMiner/SyncPlayer');
+  assert.equal(await a.eval("(()=>{const icon=document.querySelector('#github-link path');const style=getComputedStyle(icon);return icon.getBoundingClientRect().width>0&&style.fill===style.color;})()"),true,'The GitHub glyph must paint in the header color');
   assert.equal(await a.eval("document.querySelector('.connection-settings,#server,.lobby-feature a')===null"),true);
   report.checks.push('GitHub sits next to the language button; the lobby exposes no connection settings or duplicate GitHub link');
   const selection=await b.eval(`(()=>{
