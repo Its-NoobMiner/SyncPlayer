@@ -11,6 +11,7 @@ import androidx.media3.common.text.Cue
 import androidx.media3.common.text.CueGroup
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -70,6 +71,7 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
     private var manualPause=false
     private var source:Uri?=null
     private var identity:SourceIdentity?=null
+    private var verification:Job?=null
     private var generation=0
     private var pendingMovie=false
     private var published=false
@@ -157,7 +159,7 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
             }
             override fun onPlayerError(error:PlaybackException) {
                 sourceReady=false
-                if(source?.scheme in listOf("https","http") && error.errorCode in 2000..2002 && retries<3){
+                if(source?.scheme in listOf("https","http") && (error.errorCode in 2000..2002 || (error.cause as? HttpDataSource.InvalidResponseCodeException)?.responseCode?.let(::temporaryStatus)==true) && retries<3){
                     val current=generation
                     viewModelScope.launch {delay(1000L shl retries++);if(current==generation)player.prepare()}
                     return
@@ -280,7 +282,7 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
                 }else {
                     selection="";prepare=-1;published=false
                     val video=message.optString("youtubeId")
-                    if(video.isNotEmpty()&&roomYoutubeId!=video){generation++;externalCaptionKey="";cues.value=emptyList();source=null;identity=null;sourceReady=false;player.stop();youtube.reset();state.update {it.copy(mode="youtube",loaded=false,youtubeId=video,fileName="YouTube",error="")};youtubeCommand(json("load").put("videoId",video))}
+                    if(video.isNotEmpty()&&roomYoutubeId!=video){generation++;verification?.cancel();pendingCaptionId=null;captionFile?.delete();captionFile=null;externalCaptionKey="";cues.value=emptyList();source=null;identity=null;sourceReady=false;player.stop();youtube.reset();state.update {it.copy(mode="youtube",loaded=false,youtubeId=video,fileName="YouTube",error="")};youtubeCommand(json("load").put("videoId",video))}
                     else if(video.isEmpty()&&state.value.mode=="youtube"){youtubeCommand(json("pause"));state.update {it.copy(mode="local",loaded=false,youtubeId="")}}
                     roomYoutubeId=video
                 }
@@ -295,7 +297,7 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
         savePosition();resumeOffer.value=0;resumeTarget=0;retries=0;mediaFailed=false
         if(!personal&&!state.value.canControl){error("Playback control is required to change the movie");return}
         if(selection.isNotEmpty())send(json("status").put("ready",false).put("rtt",clock.rtt).put("streamId",selection).put("prepare",prepare))
-        val current=++generation;externalCaptionKey="";source=uri;identity=null;sourceReady=false;pendingMovie=!personal;published=false;aligned=false;lastTarget=null;prepareAt=monotonic()
+        val current=++generation;verification?.cancel();pendingCaptionId=null;captionFile?.delete();captionFile=null;externalCaptionKey="";source=uri;identity=null;sourceReady=false;pendingMovie=!personal;published=false;aligned=false;lastTarget=null;prepareAt=monotonic()
         youtubeCommand(json("pause"));player.pause()
         state.update {it.copy(pendingSeek=null,mode=if(uri.scheme in listOf("http","https"))"http" else "local",loaded=false,playing=false,error="",fileName="Verifying movie",youtubeId="")}
         // A prior manual pause stops prefetch. A new source must first buffer
@@ -303,8 +305,8 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
         loadControl.manualPause=manualPause
         loadControl.preparing=true
         player.setMediaItem(MediaItem.Builder().setUri(uri).setMediaId(current.toString()).build());player.prepare()
-        viewModelScope.launch {
-            val result=withContext(Dispatchers.IO){runCatching {MediaSource.identify(getApplication(),uri)}}
+        verification=viewModelScope.launch {
+            val result=withContext(Dispatchers.IO){runCatching {MediaSource.identify(getApplication(),uri){isActive}}}
             if(generation!=current)return@launch
             result.onSuccess {identity=it;if(state.value.canControl&&!personal)resumeOffer.value=prefs.getLong("resume."+it.fingerprint,0);state.update {ui->ui.copy(fileName=it.name)};publish()}
                 .onFailure {mediaFailed=true;error("Cannot verify source; choose a seekable file or valid direct link")}
@@ -460,6 +462,23 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
                 TrackChoice(groupIndex,index,listOfNotNull(format.label?:format.language,format.codecs?:format.sampleMimeType).joinToString(" · ").ifEmpty {"Track ${index+1}"},group.isTrackSelected(index))
             }
         }
+        // An embedded default track can outrank the freshly imported sidecar.
+        // Override only once so subsequent manual choices (including Off) stick.
+        pendingCaptionId?.let { id ->
+            for(group in tracks.groups) {
+                if(group.type!=C.TRACK_TYPE_TEXT)continue
+                val index=(0 until group.length).firstOrNull {
+                    val format=group.getTrackFormat(it)
+                    group.isTrackSupported(it)&&(format.id==id||format.label==id)
+                }?:continue
+                pendingCaptionId=null
+                if(!group.isTrackSelected(index)) {
+                    player.trackSelectionParameters=player.trackSelectionParameters.buildUpon()
+                        .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup,index)).build()
+                }
+                break
+            }
+        }
         state.update {it.copy(audioTracks=choices(C.TRACK_TYPE_AUDIO),subtitles=choices(C.TRACK_TYPE_TEXT))}
     }
     fun selectTrack(choice:TrackChoice?,type:Int) {
@@ -478,42 +497,51 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
         captionStyle.value=value
         prefs.edit().putString("caption.font",value.font).putFloat("caption.size",value.size).putInt("caption.color",value.color).putFloat("caption.outline",value.outline).putFloat("caption.shadow",value.shadow).putFloat("caption.x",value.x).putFloat("caption.y",value.y).putBoolean("caption.original",value.original).apply()
     }
+    private var pendingCaptionId:String?=null
+    private var captionRequest=0
+    private var captionFile:java.io.File?=null
     fun subtitle(uri:Uri) {
+        val current=generation
+        val request=++captionRequest
         viewModelScope.launch {
-            val current=generation
-            val result=withContext(Dispatchers.IO){
-                runCatching {
-                    val digest=java.security.MessageDigest.getInstance("SHA-256")
-                    val prefix=java.io.ByteArrayOutputStream()
-                    getApplication<Application>().contentResolver.openInputStream(uri)!!.use {input->
-                        val buffer=ByteArray(32768)
-                        while(true){
-                            val n=input.read(buffer);if(n<0)break
-                            digest.update(buffer,0,n)
-                            prefix.write(buffer,0,minOf(n,262144-prefix.size()))
-                        }
-                    }
-                    val sample=prefix.toString("UTF-8").trimStart('\uFEFF')
+            var temp:java.io.File?=null
+            try {
+                val (key,mime,legacy)=withContext(Dispatchers.IO){
+                    val app=getApplication<Application>()
+                    val bytes=app.contentResolver.openInputStream(uri)!!.use(SubtitleText::read)
+                    val digest=java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+                    val text=SubtitleText.decode(bytes)
+                    val sample=text.take(262144).trimStart()
                     val mime=when {
                         sample.startsWith("WEBVTT")->MimeTypes.TEXT_VTT
                         sample.contains("[Script Info]",true)->MimeTypes.TEXT_SSA
                         sample.contains("<tt ") -> MimeTypes.APPLICATION_TTML
                         else->MimeTypes.APPLICATION_SUBRIP
                     }
-                    Triple(digest.digest().joinToString(""){"%02x".format(it)},mime,legacyPattern.containsMatchIn(sample))
+                    temp=java.io.File.createTempFile("caption-", ".txt", app.cacheDir)
+                    temp!!.writeText(text,Charsets.UTF_8)
+                    Triple(digest.joinToString(""){"%02x".format(it)},mime,legacyPattern.containsMatchIn(sample))
                 }
-            }
-            if(current!=generation)return@launch
-            result.onSuccess {(key,mime,legacy)->
+                if(current!=generation||request!=captionRequest||player.currentMediaItem==null)return@launch
                 externalCaptionKey=key
                 if(!prefs.contains("caption.order."+key))setCaptionOrder(if(legacy)"legacy" else "standard")
-                attachSubtitle(uri,mime)
-            }.onFailure {error("Could not read subtitle")}
+                attachSubtitle(Uri.fromFile(temp!!),mime)
+                captionFile?.delete()
+                captionFile=temp
+                temp=null
+            } catch(e:CancellationException) {
+                throw e
+            } catch(_:Exception) {
+                if(current==generation&&request==captionRequest)error("Could not read subtitle")
+            } finally { temp?.delete() }
         }
     }
     private fun attachSubtitle(uri:Uri,mime:String) {
         val item=player.currentMediaItem?:return
-        val config=MediaItem.SubtitleConfiguration.Builder(uri).setMimeType(mime).setSelectionFlags(C.SELECTION_FLAG_DEFAULT).build()
+        player.trackSelectionParameters=player.trackSelectionParameters.buildUpon().clearOverridesOfType(C.TRACK_TYPE_TEXT).setTrackTypeDisabled(C.TRACK_TYPE_TEXT,false).build()
+        val id="external-"+captionRequest
+        pendingCaptionId=id
+        val config=MediaItem.SubtitleConfiguration.Builder(uri).setId(id).setLabel(id).setMimeType(mime).setSelectionFlags(C.SELECTION_FLAG_DEFAULT).build()
         val position=player.currentPosition
         loadControl.preparing=true
         aligned=false;lastTarget=null;prepareAt=monotonic();lastReady=null
@@ -581,7 +609,7 @@ class PlayerModel(application:Application):AndroidViewModel(application) {
     }
     fun leave() {
         leaving=true;savePosition();resumeOffer.value=0;resumeTarget=0
-        epoch++;generation++;pingJob?.cancel();joinJob?.cancel();socket?.cancel();socket=null;voice.stop();player.pause();VoiceService.stopVoice=null
+        epoch++;generation++;verification?.cancel();pendingCaptionId=null;captionFile?.delete();captionFile=null;pingJob?.cancel();joinJob?.cancel();socket?.cancel();socket=null;voice.stop();player.pause();VoiceService.stopVoice=null
         stopMediaService()
         timeline=emptyList();stream=null;selection="";roomYoutubeId="";source=null;identity=null;clock=RoomClock();lastReady=null;published=false;sourceReady=false
         val previous=state.value

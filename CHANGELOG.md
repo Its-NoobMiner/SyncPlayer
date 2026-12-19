@@ -1,5 +1,23 @@
 # Changelog
 
+## SyncPlayer 1.11.2 · Android
+
+### فارسی
+
+**نصب از نسخه‌های قبلی** — کلید امضای اندروید عوض شده است. ابتدا APK را دانلود کنید. اگر نسخهٔ ۱.۱۱.۱ یا قدیمی‌تر دارید، تنظیمات موردنیاز را یادداشت کنید و برنامهٔ قبلی را حذف کنید. با حذف برنامه، داده‌های محلی آن پاک می‌شوند. سپس APK جدید را نصب کنید.
+
+- هنگام بررسی لینک مستقیم، اگر دریافت بخشی از فیلم موقتاً قطع شود، پلیر دوباره همان بخش را درخواست می‌کند. لازم نیست لینک را دوباره وارد کنید. لینک باید معتبر باشد و سرور امکان دریافت بخشی از فایل را بدهد.
+- زیرنویس‌های خارجی فارسی با کدگذاری Windows-1256 و فایل‌های UTF-8 و UTF-16 به‌صورت خودکار خوانده می‌شوند. فایل اصلی تغییر نمی‌کند.
+- با وارد کردن زیرنویس خارجی، پلیر آن را حتی در صورت وجود زیرنویس داخلی پیش‌فرض انتخاب می‌کند. همچنان می‌توانید ترک را عوض کنید یا زیرنویس را ببندید.
+
+### English
+
+**Upgrading from 1.11.1 or earlier** — The Android signing key has changed. Download the APK first. Save any settings you need, then uninstall the old app and install this APK. Uninstalling clears local app data.
+
+- Direct links now retry interrupted byte ranges during verification. The link must still be valid and the host must support range requests.
+- External subtitles now support Persian Windows-1256, UTF-8 and UTF-16. The original file stays untouched.
+- Imported subtitles take priority over an embedded default track. You can still select another track or turn subtitles off.
+
 ## 1.11.1-web.3
 
 - Fixed the color of the GitHub icon beside the language button so the mark visibly renders.

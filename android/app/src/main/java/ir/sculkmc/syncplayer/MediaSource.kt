@@ -13,7 +13,8 @@ import androidx.media3.exoplayer.trackselection.ExoTrackSelection
 import androidx.media3.common.Timeline
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.io.EOFException
 import java.util.concurrent.TimeUnit
 
 @androidx.annotation.OptIn(markerClass=[androidx.media3.common.util.UnstableApi::class])
@@ -46,32 +47,10 @@ object MediaSource {
         val uri=Uri.parse(value)
         return value.length<=4096&&uri.scheme in listOf("http","https")&&!uri.host.isNullOrEmpty()&&uri.userInfo==null
     }
-    fun identify(context:Context,uri:Uri):SourceIdentity {
+    fun identify(context:Context,uri:Uri,active:()->Boolean={true}):SourceIdentity {
         if(uri.scheme in listOf("http","https")) {
             require(validHttp(uri.toString()))
-            var validator:Pair<String?,String?>?=null
-            fun read(offset:Long,length:Int,size:Long?):Pair<ByteArray,Long> {
-                val request=Request.Builder().url(uri.toString()).header("Range","bytes=$offset-${offset+length-1}")
-                    .header("Accept-Encoding","identity").header("User-Agent","SyncPlayer/1.7").build()
-                http.newCall(request).execute().use { response->
-                    check(response.code==206){"Range is required"}
-                    val range=response.header("Content-Range")?:error("Missing range")
-                    val match=Regex("bytes $offset-${offset+length-1}/([0-9]+)").matchEntire(range)?:error("Invalid range")
-                    val total=match.groupValues[1].toLong();require(total>0&&(size==null||size==total))
-                    val tag=response.header("ETag") to response.header("Last-Modified")
-                    require(validator==null||validator==tag);validator=tag
-                    val output=ByteArrayOutputStream(length)
-                    response.body!!.byteStream().use { stream->
-                        val buffer=ByteArray(8192)
-                        while(output.size()<=length){val n=stream.read(buffer,0,minOf(buffer.size,length+1-output.size()));if(n<0)break;output.write(buffer,0,n)}
-                    }
-                    require(output.size()==length)
-                    return output.toByteArray() to total
-                }
-            }
-            val size=read(0,1,null).second
-            val fingerprint=ContentId.digest(size){offset,length->read(offset,length,size).first}
-            return SourceIdentity(size,fingerprint,"Online stream")
+            return identifyRemote(uri.toString(),http,active)
         }
         val resolver=context.contentResolver
         var name="Local file";var queriedSize=-1L
@@ -90,4 +69,42 @@ object MediaSource {
         }
         return SourceIdentity(size,fingerprint,name)
     }
+}
+
+internal fun temporaryStatus(code:Int) = code in listOf(408,425,429,500,502,503,504)
+
+internal fun identifyRemote(url:String,http:OkHttpClient,active:()->Boolean={true}):SourceIdentity {
+    var validator:Pair<String?,String?>?=null
+    var retries=0
+    fun read(offset:Long,length:Int,size:Long?):Pair<ByteArray,Long> {
+        val end=offset+length-1
+        val request=Request.Builder().url(url).header("Range","bytes=$offset-$end")
+            .header("Accept-Encoding","identity").header("User-Agent","SyncPlayer/1.7").build()
+        while(active()) {
+            try {
+                http.newCall(request).execute().use { response->
+                    if(temporaryStatus(response.code))throw IOException("Temporary HTTP error")
+                    check(response.code==206){"Range is required"}
+                    val range=response.header("Content-Range")?.trim()?:error("Missing range")
+                    val match=Regex("""bytes\s+$offset-$end/(\d+)""",RegexOption.IGNORE_CASE).matchEntire(range)?:error("Invalid range")
+                    val total=match.groupValues[1].toLong()
+                    require(total>end&&(size==null||size==total))
+                    val tag=response.header("ETag") to response.header("Last-Modified")
+                    require(validator==null||validator==tag)
+                    val bytes=response.body!!.source().apply {
+                        if(!this.request(length.toLong()))throw EOFException()
+                    }.readByteArray(length.toLong())
+                    validator=tag
+                    return bytes to total
+                }
+            } catch(e:IOException) {
+                if(!active()||retries>=3||e is javax.net.ssl.SSLException)throw e
+                Thread.sleep(400L shl retries++)
+            }
+        }
+        throw java.util.concurrent.CancellationException()
+    }
+    val size=read(0,1,null).second
+    val fingerprint=ContentId.digest(size){offset,length->read(offset,length,size).first}
+    return SourceIdentity(size,fingerprint,"Online stream")
 }

@@ -13,8 +13,10 @@
 | پلتفرم | فایل |
 | --- | --- |
 | ویندوز ۶۴ بیتی · ۱.۱۱.۰ | [نصب‌کننده](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.0/SyncPlayer-1.11.0-setup-x64.exe) · [نسخهٔ پرتابل](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.0/SyncPlayer-1.11.0-portable-x64.exe) |
-| اندروید ۸ به بالا · ۱.۱۱.۱ | [APK امضاشده](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.1/SyncPlayer-1.11.1-r11101-universal.apk) · [یادداشت انتشار و SHA‑256](https://github.com/Its-NoobMiner/SyncPlayer/releases/tag/v1.11.1) |
+| اندروید ۸ به بالا · ۱.۱۱.۲ | [APK امضاشده](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.2/SyncPlayer-1.11.2-r11102-universal.apk) · [یادداشت انتشار و SHA‑256](https://github.com/Its-NoobMiner/SyncPlayer/releases/tag/v1.11.2) |
 | وب | [اجرا در مرورگر](https://web.sync.sculkmc.ir/) |
+
+> **اندروید ۱.۱۱.۲** امضای جدید دارد. ابتدا فایل را دانلود و تنظیمات لازم را یادداشت کنید. سپس نسخهٔ ۱.۱۱.۱ یا قدیمی‌تر را حذف کنید و نسخهٔ جدید را نصب کنید. حذف اپ داده‌های محلی آن را پاک می‌کند.
 
 ## شروع تماشا
 

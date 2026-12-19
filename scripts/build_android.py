@@ -1,22 +1,20 @@
 """Build a signed APK with evidence-based device validation with persistent, external signing material."""
-import hashlib,json,os,secrets,shutil,subprocess,sys,zipfile
+import hashlib,json,os,shutil,subprocess,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def run(*args,env=None):subprocess.run(args,cwd=ROOT,env=env,check=True)
-run(sys.executable,str(ROOT/'scripts/android_gradle.py'),':app:testDebugUnitTest')
-private=Path.home()/'.syncplayer';private.mkdir(exist_ok=True)
+certificate='00cd4d26239605d3b5845453c4d7b964a45dc2e7e772f940fbe8222cec061f9d'
+private=Path.home()/'.syncplayer'
 key=private/'android-release.jks';credentials=private/'android-signing.json'
-if not key.exists() and not credentials.exists():
-    credentials.write_text(json.dumps({'password':secrets.token_urlsafe(36)}),encoding='utf-8')
-    if os.name=='nt':
-        account=os.environ.get('USERDOMAIN','')+'\\'+os.environ['USERNAME']
-        run('icacls',str(credentials),'/inheritance:r','/grant:r',account+':F')
-assert credentials.exists(),'Restore the original external Android signing credentials'
+if not key.is_file() or not credentials.is_file():
+    sys.exit('Restore android-release.jks and android-signing.json in ~/.syncplayer before building a release.')
 password=json.loads(credentials.read_text())['password']
 env={**os.environ,'SYNCPLAYER_ANDROID_KEYSTORE':str(key),'SYNCPLAYER_ANDROID_STORE_PASSWORD':password}
-if not key.exists():
-    run(str(ROOT/'.tools/jdk-17/bin/keytool.exe'),'-genkeypair','-keystore',str(key),'-storetype','JKS','-alias','syncplayer','-storepass:env','SYNCPLAYER_ANDROID_STORE_PASSWORD','-keypass:env','SYNCPLAYER_ANDROID_STORE_PASSWORD','-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=Sync Player, O=Sync Player, C=IR',env=env)
-    if os.name=='nt':run('icacls',str(key),'/inheritance:r','/grant:r',os.environ.get('USERDOMAIN','')+'\\'+os.environ['USERNAME']+':F')
+cert=subprocess.check_output([str(ROOT/'.tools/jdk-17/bin/keytool.exe'),'-exportcert','-keystore',str(key),
+    '-alias','syncplayer','-storepass:env','SYNCPLAYER_ANDROID_STORE_PASSWORD'],env=env)
+if hashlib.sha256(cert).hexdigest()!=certificate:
+    sys.exit('Signing certificate differs from SyncPlayer Android 1.11.2.')
+run(sys.executable,str(ROOT/'scripts/android_gradle.py'),':app:testDebugUnitTest')
 run(sys.executable,str(ROOT/'scripts/android_gradle.py'),':app:assembleRelease',':app:testReleaseUnitTest',':app:lintRelease',env=env)
 output_dir=ROOT/'android/app/build/outputs/apk/release'
 element,=json.loads((output_dir/'output-metadata.json').read_text(encoding='utf-8'))['elements']
@@ -26,6 +24,8 @@ with zipfile.ZipFile(apk) as archive:
 sdk=Path(env.get('ANDROID_HOME',str(Path(env['LOCALAPPDATA'])/'Android/Sdk')))
 env['JAVA_HOME']=str(ROOT/'.tools/jdk-17')
 verification=subprocess.run([str(sdk/'build-tools/35.0.0/apksigner.bat'),'verify','--verbose','--print-certs',str(apk)],capture_output=True,text=True,env=env,check=True)
+if 'Signer #1 certificate SHA-256 digest: '+certificate not in verification.stdout.splitlines():
+    sys.exit('Unexpected APK signer. Release stopped.')
 assert 'Verified using v2 scheme (APK Signature Scheme v2): true' in verification.stdout
 run(str(sdk/'build-tools/35.0.0/zipalign.exe'),'-c','-P','16','4',str(apk))
 interop_path=ROOT/'qa/android-interop.json'

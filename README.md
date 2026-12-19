@@ -19,8 +19,10 @@
 | Platform | Files |
 | --- | --- |
 | Windows x64 · 1.11.0 | [Installer](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.0/SyncPlayer-1.11.0-setup-x64.exe) · [Portable](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.0/SyncPlayer-1.11.0-portable-x64.exe) |
-| Android 8+ · 1.11.1 | [Signed universal APK](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.1/SyncPlayer-1.11.1-r11101-universal.apk) · [Android release notes and SHA-256](https://github.com/Its-NoobMiner/SyncPlayer/releases/tag/v1.11.1) |
+| Android 8+ · 1.11.2 | [Signed universal APK](https://github.com/Its-NoobMiner/SyncPlayer/releases/download/v1.11.2/SyncPlayer-1.11.2-r11102-universal.apk) · [Android release notes and SHA-256](https://github.com/Its-NoobMiner/SyncPlayer/releases/tag/v1.11.2) |
 | Web | [Open in your browser](https://web.sync.sculkmc.ir/) |
+
+> **Android 1.11.2** uses a new signing key. Download the APK and save your settings before uninstalling 1.11.1 or earlier. Uninstalling clears local app data.
 
 ## Start a watch room
 
